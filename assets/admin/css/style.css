@@ -1,0 +1,345 @@
+:root {
+	--lessthanweb-vat-id-checker-white: #ffffff;
+	--lessthanweb-vat-id-checker-yellow-cream: #fdfbd4;
+	--lessthanweb-vat-id-checker-yellow-saffron: #f1c338;
+	--lessthanweb-vat-id-checker-yellow-dark: #f8de7e;
+	--lessthanweb-vat-id-checker-text: #713600;
+	--lessthanweb-vat-id-checker-border: #c3c4c7;
+	--pico-form-element-spacing-vertical: 0.45rem;
+	--pico-form-element-spacing-horizontal: 0.8rem;
+}
+
+html {
+	background-color: transparent;
+}
+
+.lessthanweb-vat-id-checker-admin {
+	max-width: 1280px;
+}
+.lessthanweb-vat-id-checker-admin h1 {
+	margin-bottom: 8px;
+}
+.lessthanweb-vat-id-checker-intro {
+	margin-top: 0;
+}
+.lessthanweb-vat-id-checker-preview-notice {
+	margin: 16px 0;
+}
+
+.lessthanweb-vat-id-checker-top-tabs {
+	display: flex;
+	gap: 4px;
+	margin-top: 20px;
+	border-bottom: 1px solid var( --lessthanweb-vat-id-checker-border );
+}
+.lessthanweb-vat-id-checker-top-tab {
+	padding: 10px 16px;
+	border: 0;
+	border-bottom: 4px solid transparent;
+	background: transparent;
+	color: #50575e;
+	font-size: 15px;
+	cursor: pointer;
+}
+.lessthanweb-vat-id-checker-top-tab:hover {
+	color: var( --lessthanweb-vat-id-checker-text );
+}
+.lessthanweb-vat-id-checker-top-tab.is-active {
+	margin-bottom: -1px;
+	border-bottom-color: var( --lessthanweb-vat-id-checker-yellow-saffron );
+	color: var( --lessthanweb-vat-id-checker-text );
+	font-weight: 600;
+}
+
+.lessthanweb-vat-id-checker-admin button:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.lessthanweb-vat-id-checker-main {
+	padding-top: 20px;
+}
+
+.lessthanweb-vat-id-checker-top-panel[hidden],
+.lessthanweb-vat-id-checker-content-panel[hidden] {
+	display: none;
+}
+.lessthanweb-vat-id-checker-layout {
+	display: grid;
+	grid-template-columns: 250px minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+.lessthanweb-vat-id-checker-content > section {
+	margin-bottom: 0;
+}
+
+.lessthanweb-vat-id-checker-subtabs {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var( --lessthanweb-vat-id-checker-border );
+	border-radius: 4px;
+	background: var( --lessthanweb-vat-id-checker-white );
+}
+.lessthanweb-vat-id-checker-subtab {
+	padding: 14px 16px;
+	border: 0;
+	border-bottom: 1px solid #dddddd;
+	border-left: 4px solid transparent;
+	background: var( --lessthanweb-vat-id-checker-white );
+	color: var( --lessthanweb-vat-id-checker-text );
+	text-align: left;
+	cursor: pointer;
+}
+.lessthanweb-vat-id-checker-subtab:last-child {
+	border-bottom: 0;
+}
+.lessthanweb-vat-id-checker-subtab:hover {
+	background: #f6f7f7;
+}
+.lessthanweb-vat-id-checker-subtab.is-active {
+	border-left-color: var( --lessthanweb-vat-id-checker-yellow-saffron );
+	background: var( --lessthanweb-vat-id-checker-yellow-cream );
+	font-weight: 600;
+}
+
+.lessthanweb-vat-id-checker-content {
+	min-height: 250px;
+	padding: 24px;
+	border: 1px solid var( --lessthanweb-vat-id-checker-border );
+	border-radius: 4px;
+	background: var( --lessthanweb-vat-id-checker-white );
+}
+.lessthanweb-vat-id-checker-content h2 {
+	margin-top: 0;
+	color: #1d2327;
+	font-size: 20px;
+	font-weight: 500;
+}
+
+.lessthanweb-vat-id-checker-section-note {
+	padding: 12px 16px;
+	border-left: 4px solid var( --lessthanweb-vat-id-checker-yellow-saffron );
+	background: var( --lessthanweb-vat-id-checker-yellow-cream );
+}
+.lessthanweb-vat-id-checker-field {
+	max-width: 640px;
+	margin-bottom: 20px;
+}
+.lessthanweb-vat-id-checker-settings-submit {
+	margin-top: 0;
+}
+.lessthanweb-vat-id-checker-settings-separator {
+	margin: 0 0 16px;
+	border: 0;
+	border-top: 1px solid #dddddd;
+}
+.lessthanweb-vat-id-checker-admin .pico .lessthanweb-vat-id-checker-settings-submit input[type="submit"] {
+	width: max-content;
+	height: auto;
+    margin-bottom: 0;
+    padding: 6px 30px;
+    font-size: 16px;
+}
+.lessthanweb-vat-id-checker-field label {
+	display: block;
+	margin-bottom: 6px;
+	font-weight: 600;
+}
+.lessthanweb-vat-id-checker-pro-field {
+	padding: 0px 16px 0px 16px;
+	border-left: 4px solid var( --lessthanweb-vat-id-checker-yellow-saffron );
+}
+.lessthanweb-vat-id-checker-pro-badge {
+	display: inline-block;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: var( --lessthanweb-vat-id-checker-yellow-saffron );
+	color: var( --lessthanweb-vat-id-checker-text );
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.4px;
+	vertical-align: middle;
+}
+.lessthanweb-vat-id-checker-pro-field small {
+	color: var( --lessthanweb-vat-id-checker-text );
+	font-weight: 600;
+}
+
+.lessthanweb-vat-id-checker-field input:not([type="checkbox"]),
+.lessthanweb-vat-id-checker-field select {
+	width: 100%;
+	max-width: 520px;
+	margin-bottom: 0;
+}
+.lessthanweb-vat-id-checker-content input[type="checkbox"][role="switch"]:checked::before {
+	width: calc(1.25em - var( --pico-border-width ) - var( --pico-border-width ));
+	margin: 0;
+	margin-inline-start: 1em;
+	margin-inline-end: 0;
+}
+.lessthanweb-vat-id-checker-field small {
+	display: block;
+	margin-top: 4px;
+	color: #50575e;
+}
+.lessthanweb-vat-id-checker-field-notice {
+	margin: 16px 0;
+	padding: 14px 18px;
+	border: 1px solid var( --lessthanweb-vat-id-checker-yellow-dark );
+	border-left: 4px solid var( --lessthanweb-vat-id-checker-yellow-saffron );
+	background: var( --lessthanweb-vat-id-checker-yellow-cream );
+}
+.lessthanweb-vat-id-checker-status-card {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	max-width: 640px;
+	padding: 16px;
+	border: 1px solid #e5e7eb;
+	border-radius: 4px;
+	background: #f8fafc;
+}
+.lessthanweb-vat-id-checker-summary-grid {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 190px, 1fr ) );
+	gap: 12px;
+}
+.lessthanweb-vat-id-checker-summary-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-height: 100px;
+	padding: 16px;
+	border: 1px solid var( --lessthanweb-vat-id-checker-border );
+	border-radius: 4px;
+	background: var( --lessthanweb-vat-id-checker-white );
+}
+.lessthanweb-vat-id-checker-summary-card > p {
+	margin: 0;
+}
+.lessthanweb-vat-id-checker-summary-card > .lessthanweb-vat-id-checker-summary-label {
+	color: #50575e;
+	font-weight: 600;
+}
+.lessthanweb-vat-id-checker-summary-card > .lessthanweb-vat-id-checker-summary-value {
+	color: var( --lessthanweb-vat-id-checker-text );
+	font-size: 24px;
+}
+.lessthanweb-vat-id-checker-summary-card > .lessthanweb-vat-id-checker-summary-detail {
+	color: #50575e;
+}
+.lessthanweb-vat-id-checker-summary-note {
+	color: #50575e;
+	font-size: 13px;
+}
+.lessthanweb-vat-id-checker-summary-error {
+	padding: 12px 16px;
+	border-left: 4px solid #d63638;
+	background: #fcf0f1;
+}
+
+.lessthanweb-vat-id-checker-log-list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.lessthanweb-vat-id-checker-log {
+	padding: 14px 16px;
+	border: 1px solid var( --lessthanweb-vat-id-checker-border );
+	border-left: 4px solid #2271b1;
+	border-radius: 4px;
+	background: var( --lessthanweb-vat-id-checker-white );
+}
+.lessthanweb-vat-id-checker-log--warning {
+	border-left-color: #dba617;
+}
+.lessthanweb-vat-id-checker-log--error {
+	border-left-color: #d63638;
+}
+.lessthanweb-vat-id-checker-log-heading {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px;
+}
+.lessthanweb-vat-id-checker-log-heading time {
+	color: #50575e;
+}
+.lessthanweb-vat-id-checker-log p {
+	margin: 8px 0 0;
+}
+.lessthanweb-vat-id-checker-clear-logs {
+	margin-top: 16px;
+}
+
+.lessthanweb-vat-id-checker-history-table-wrap {
+	overflow-x: auto;
+}
+.lessthanweb-vat-id-checker-history-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.lessthanweb-vat-id-checker-history-table th,
+.lessthanweb-vat-id-checker-history-table td {
+	padding: 10px 12px;
+	border-bottom: 1px solid #dddddd;
+	text-align: left;
+	vertical-align: top;
+}
+.lessthanweb-vat-id-checker-history-table th {
+	background: #f6f7f7;
+	font-weight: 600;
+}
+.lessthanweb-vat-id-checker-history-status {
+	display: inline-block;
+	padding: 3px 8px;
+	border-radius: 12px;
+	background: #f0f0f1;
+	font-weight: 600;
+}
+.lessthanweb-vat-id-checker-history-status--valid {
+	background: #edfaef;
+	color: #176b2c;
+}
+.lessthanweb-vat-id-checker-history-status--invalid {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+.lessthanweb-vat-id-checker-history-status--unverified {
+	background: var( --lessthanweb-vat-id-checker-yellow-cream );
+	color: var( --lessthanweb-vat-id-checker-text );
+}
+
+.lessthanweb-vat-id-checker-admin .pico {
+	font-size: 14px;
+}
+.lessthanweb-vat-id-checker-admin .pico input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="hidden"]),
+.lessthanweb-vat-id-checker-admin .pico select,
+.lessthanweb-vat-id-checker-admin .pico textarea {
+	padding: 8px 12px;
+	font-size: 16.8px;
+}
+.lessthanweb-vat-id-checker-field input:not([type="checkbox"]),
+.lessthanweb-vat-id-checker-field select {
+	height: 46px;
+}
+
+@media (max-width: 782px) {
+	.lessthanweb-vat-id-checker-top-tabs {
+		flex-wrap: wrap;
+	}
+
+	.lessthanweb-vat-id-checker-layout {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+
+	.lessthanweb-vat-id-checker-subtabs {
+		position: static;
+	}
+}

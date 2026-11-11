@@ -1,0 +1,10 @@
+/.github/
+/.vscode/
+/.git/
+/docs/
+/tests/
+/.gitignore
+/.distignore
+/.DS_Store
+/packit.sh
+**/.DS_Store

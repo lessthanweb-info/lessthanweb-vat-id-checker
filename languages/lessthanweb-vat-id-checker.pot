@@ -1,0 +1,1205 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the lessthanweb VAT ID Checker package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: lessthanweb VAT ID Checker 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-06 11:44+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: lessthanweb-vat-id-checker.php:114
+msgid "lessthanweb VAT ID Checker requires WooCommerce to be installed and active."
+msgstr ""
+
+#: classes/class-account-my-account.php:68
+msgid "Select the country prefix used for this VAT ID."
+msgstr ""
+
+#: classes/class-account-my-account.php:69
+msgid ""
+"Enter the VAT identification number without its country prefix. Leave it "
+"empty to remove it."
+msgstr ""
+
+#: classes/class-account-my-account.php:72
+#: classes/class-admin-order-details.php:153
+#: classes/class-admin-order-details.php:173
+msgid "VAT ID verification"
+msgstr ""
+
+#: classes/class-account-my-account.php:76
+#: classes/class-admin-order-details.php:120
+#: classes/class-checkout-blocks-checkout.php:90
+#: classes/class-checkout-classic-checkout.php:83
+#: classes/class-core-fields.php:52 classes/class-core-fields.php:71
+msgid "VAT country"
+msgstr ""
+
+#: classes/class-account-my-account.php:78
+#: classes/class-checkout-blocks-checkout.php:94
+#: classes/class-checkout-classic-checkout.php:86
+msgid "Select a country"
+msgstr ""
+
+#: classes/class-account-my-account.php:87
+#: classes/class-admin-order-details.php:128
+#: classes/class-admin-order-details.php:222
+#: classes/class-admin-order-details.php:390
+#: classes/class-admin-privacy.php:290
+#: classes/class-admin-ui-components.php:260
+#: classes/class-checkout-blocks-checkout.php:104
+#: classes/class-checkout-classic-checkout.php:94
+#: classes/class-core-fields.php:58 classes/class-core-fields.php:77
+msgid "VAT ID"
+msgstr ""
+
+#: classes/class-account-my-account.php:115
+msgid "Please submit both VAT ID fields using the account form."
+msgstr ""
+
+#: classes/class-account-my-account.php:138
+#: classes/class-checkout-blocks-checkout.php:375
+#: classes/class-checkout-classic-checkout.php:143
+msgid "Select a supported VAT country for this VAT ID."
+msgstr ""
+
+#: classes/class-account-my-account.php:143
+#: classes/class-checkout-blocks-checkout.php:414
+#: classes/class-checkout-classic-checkout.php:148
+msgid ""
+"Enter a VAT ID using 2 to 12 letters, numbers, or the supported VAT symbols, "
+"without spaces."
+msgstr ""
+
+#: classes/class-account-my-account.php:185
+msgid ""
+"Your account was saved, but the VAT ID could not be updated. Please try "
+"again."
+msgstr ""
+
+#: classes/class-account-my-account.php:207
+#: classes/class-admin-order-details.php:633
+#: classes/class-admin-ui-components.php:387
+msgid "Valid"
+msgstr ""
+
+#: classes/class-account-my-account.php:208
+#: classes/class-admin-order-details.php:634
+#: classes/class-admin-ui-components.php:388
+msgid "Invalid"
+msgstr ""
+
+#: classes/class-account-my-account.php:209
+msgid "Unable to verify (pending)"
+msgstr ""
+
+#: classes/class-account-my-account.php:213
+msgid "Latest verification:"
+msgstr ""
+
+#: classes/class-account-my-account.php:225
+#, php-format
+msgid "Checked %s"
+msgstr ""
+
+#: classes/class-account-my-account.php:264
+msgid "The VAT ID could not be checked."
+msgstr ""
+
+#: classes/class-account-my-account.php:265
+msgid "The VIES service could not be reached."
+msgstr ""
+
+#: classes/class-account-my-account.php:266
+msgid "The VIES service did not respond in time."
+msgstr ""
+
+#: classes/class-account-my-account.php:267
+msgid "The VIES service is receiving too many requests."
+msgstr ""
+
+#: classes/class-account-my-account.php:268
+msgid "The VIES service is temporarily unavailable."
+msgstr ""
+
+#: classes/class-account-my-account.php:269
+msgid "The VIES service returned an error."
+msgstr ""
+
+#: classes/class-account-my-account.php:270
+msgid "The VIES service temporarily rejected the request."
+msgstr ""
+
+#: classes/class-account-my-account.php:271
+msgid "The VIES service could not complete the request."
+msgstr ""
+
+#: classes/class-account-my-account.php:272
+msgid "The VIES service returned an unreadable response."
+msgstr ""
+
+#: classes/class-account-my-account.php:273
+msgid "This site could not read the VIES response."
+msgstr ""
+
+#: classes/class-account-my-account.php:276
+msgid "The VAT ID could not be verified. You can try again later."
+msgstr ""
+
+#: classes/class-admin-order-details.php:272
+msgid "This order has no VAT ID verification history."
+msgstr ""
+
+#: classes/class-admin-order-details.php:278
+msgid "Latest verification"
+msgstr ""
+
+#: classes/class-admin-order-details.php:282
+msgid "Previous attempts"
+msgstr ""
+
+#: classes/class-admin-order-details.php:309
+msgid "A valid order is required for a VAT ID recheck."
+msgstr ""
+
+#: classes/class-admin-order-details.php:318
+msgid "The security check failed. Refresh the page and try again."
+msgstr ""
+
+#: classes/class-admin-order-details.php:328
+msgid "The order could not be found."
+msgstr ""
+
+#: classes/class-admin-order-details.php:337
+msgid "You do not have permission to recheck this order."
+msgstr ""
+
+#: classes/class-admin-order-details.php:347
+#: classes/class-admin-order-details.php:357
+msgid "The VAT ID could not be rechecked or its result could not be saved."
+msgstr ""
+
+#: classes/class-admin-order-details.php:365
+msgid ""
+"VIES confirmed that this VAT ID is valid. The result was added to the order "
+"history."
+msgstr ""
+
+#: classes/class-admin-order-details.php:366
+msgid ""
+"VIES confirmed that this VAT ID is invalid. The result was added to the "
+"order history."
+msgstr ""
+
+#: classes/class-admin-order-details.php:367
+msgid ""
+"VIES could not verify this VAT ID. The result was added to the order history."
+msgstr ""
+
+#: classes/class-admin-order-details.php:391
+msgid "Status"
+msgstr ""
+
+#: classes/class-admin-order-details.php:395
+msgid "Details"
+msgstr ""
+
+#: classes/class-admin-order-details.php:399
+#: classes/class-admin-ui-components.php:260
+msgid "Checked"
+msgstr ""
+
+#: classes/class-admin-order-details.php:400
+#: classes/class-admin-privacy.php:294
+msgid "Billing country"
+msgstr ""
+
+#: classes/class-admin-order-details.php:400
+#: classes/class-admin-order-details.php:407
+#: classes/class-admin-order-details.php:408
+#: classes/class-admin-order-details.php:617
+#: classes/class-admin-order-details.php:636
+#: classes/class-admin-ui-components.php:390
+msgid "Unknown"
+msgstr ""
+
+#: classes/class-admin-order-details.php:404
+#: classes/class-admin-privacy.php:295
+msgid "Authorization confirmed"
+msgstr ""
+
+#: classes/class-admin-order-details.php:404
+#: classes/class-admin-privacy.php:310
+msgid "Yes"
+msgstr ""
+
+#: classes/class-admin-order-details.php:407
+#: classes/class-admin-privacy.php:296
+msgid "Customer IP address"
+msgstr ""
+
+#: classes/class-admin-order-details.php:408
+#: classes/class-admin-privacy.php:297
+msgid "IP country"
+msgstr ""
+
+#: classes/class-admin-order-details.php:444
+msgid "The recheck request failed. Please try again."
+msgstr ""
+
+#: classes/class-admin-order-details.php:444
+msgid "Check again with VIES"
+msgstr ""
+
+#: classes/class-admin-order-details.php:635 classes/class-admin-page.php:359
+#: classes/class-admin-ui-components.php:389
+msgid "Unverified"
+msgstr ""
+
+#: classes/class-admin-page.php:65 classes/class-admin-page.php:66
+#: classes/class-admin-ui-components.php:55
+msgid "Vat ID"
+msgstr ""
+
+#: classes/class-admin-page.php:83
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: classes/class-admin-page.php:114
+msgid "You do not have permission to change these settings."
+msgstr ""
+
+#: classes/class-admin-page.php:237
+msgid "You do not have permission to clear these logs."
+msgstr ""
+
+#: classes/class-admin-page.php:270
+msgid "Diagnostic logs were cleared."
+msgstr ""
+
+#: classes/class-admin-page.php:272
+msgid "The diagnostic logs could not be cleared. Please try again."
+msgstr ""
+
+#: classes/class-admin-page.php:291
+msgid "Settings saved."
+msgstr ""
+
+#: classes/class-admin-page.php:293
+msgid ""
+"Settings were not saved because one or more values are invalid. Review the "
+"fields and try again."
+msgstr ""
+
+#: classes/class-admin-page.php:295
+msgid "Settings could not be saved. Please try again."
+msgstr ""
+
+#: classes/class-admin-page.php:308
+msgid "Overview"
+msgstr ""
+
+#: classes/class-admin-page.php:309
+msgid "Settings"
+msgstr ""
+
+#: classes/class-admin-page.php:310
+msgid "Verification history"
+msgstr ""
+
+#: classes/class-admin-page.php:311
+msgid "Help"
+msgstr ""
+
+#: classes/class-admin-page.php:349
+msgid "Summary"
+msgstr ""
+
+#: classes/class-admin-page.php:350
+msgid "Logs"
+msgstr ""
+
+#: classes/class-admin-page.php:353
+msgid "General"
+msgstr ""
+
+#: classes/class-admin-page.php:354
+msgid "Checkout"
+msgstr ""
+
+#: classes/class-admin-page.php:355
+msgid "My Account"
+msgstr ""
+
+#: classes/class-admin-page.php:358
+msgid "Recent checks"
+msgstr ""
+
+#: classes/class-admin-page.php:362
+msgid "Checkout field and validation"
+msgstr ""
+
+#: classes/class-admin-page.php:363
+msgid "Tax removal and VIES outages"
+msgstr ""
+
+#: classes/class-admin-page.php:364
+msgid "My Account VAT ID"
+msgstr ""
+
+#: classes/class-admin-page.php:365
+msgid "Order details and history"
+msgstr ""
+
+#: classes/class-admin-page.php:366
+msgid "Privacy and data handling"
+msgstr ""
+
+#: classes/class-admin-privacy.php:49 classes/class-admin-privacy.php:66
+#: classes/class-admin-privacy.php:223
+msgid "lessthanweb VAT ID Checker"
+msgstr ""
+
+#: classes/class-admin-privacy.php:168
+msgid ""
+"The saved customer VAT ID could not be removed. Please review the account "
+"record."
+msgstr ""
+
+#: classes/class-admin-privacy.php:172
+msgid ""
+"VAT verification snapshots remain attached to WooCommerce orders and follow "
+"the store’s order retention and erasure policy."
+msgstr ""
+
+#. translators: 1: link to VIES information, 2: link to the VIES privacy notice.
+#: classes/class-admin-privacy.php:214
+#, php-format
+msgid ""
+"When a customer submits a VAT ID, its country prefix and number are sent to "
+"the European Commission %1$s service for verification. Read the %2$s."
+msgstr ""
+
+#: classes/class-admin-privacy.php:218
+msgid ""
+"The store saves the submitted VAT ID, verification status and time, billing "
+"country, and (when available) the customer IP address and its country from "
+"WooCommerce local geolocation. Order audit details are visible to users who "
+"can edit that order."
+msgstr ""
+
+#: classes/class-admin-privacy.php:219
+msgid ""
+"The customer’s current VAT ID is removed when their account data is erased. "
+"Order verification snapshots remain with their orders and follow the store’s "
+"WooCommerce order-retention and erasure policy."
+msgstr ""
+
+#: classes/class-admin-privacy.php:220
+msgid ""
+"The plugin may store up to 100 privacy-safe diagnostic entries. These "
+"entries expire after 30 days and do not contain full VAT IDs or customer IP "
+"addresses."
+msgstr ""
+
+#: classes/class-admin-privacy.php:240
+msgid "Current VAT ID"
+msgstr ""
+
+#: classes/class-admin-privacy.php:247 classes/class-admin-privacy.php:289
+msgid "VAT country prefix"
+msgstr ""
+
+#: classes/class-admin-privacy.php:248 classes/class-admin-privacy.php:291
+msgid "Verification status"
+msgstr ""
+
+#: classes/class-admin-privacy.php:249 classes/class-admin-privacy.php:292
+msgid "Verification details"
+msgstr ""
+
+#: classes/class-admin-privacy.php:250 classes/class-admin-privacy.php:293
+msgid "Verification time (UTC)"
+msgstr ""
+
+#. translators: 1: attempt number, 2: field label.
+#: classes/class-admin-privacy.php:306
+#, php-format
+msgid "Attempt %1$d: %2$s"
+msgstr ""
+
+#: classes/class-admin-privacy.php:310
+msgid "No"
+msgstr ""
+
+#: classes/class-admin-privacy.php:330
+msgid "VAT ID Checker"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:56
+msgid ""
+"Manage VAT ID verification settings and review customer verification "
+"information."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:57
+msgid ""
+"Checkout, My Account, order verification history, and privacy tools are "
+"active."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:92
+msgid "VAT ID sections"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:169
+msgid ""
+"Classic Checkout verifies submitted VAT IDs with VIES and stores the result "
+"on the order. Use Settings to choose how checkout behaves when VIES is "
+"unavailable."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:170
+msgid "VIES verification"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:170
+msgid "Active for Classic Checkout"
+msgstr ""
+
+#: classes/class-admin-page.php:372
+msgid "Invoices"
+msgstr ""
+
+#: classes/class-admin-page.php:376
+msgid "VIES"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:200
+msgid "Enable optional invoice integrations and choose the VAT ID label shown on supported invoices."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:200
+msgid "These settings control VAT ID checkout field placement and zero-tax display."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:201
+msgid "These settings control company details and checkout behavior when VIES is unavailable."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:205
+msgid "Save settings"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:237
+msgid "Orders whose latest saved VIES result is unverified."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:237
+msgid "The latest saved VIES result for each order."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:252
+msgid "There are no orders with an unverified latest result."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:252
+msgid "There are no VAT ID verification records yet."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:260
+msgid "Order"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:260
+msgid "Result"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:405
+msgid "There are no diagnostic entries yet."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:419
+msgid "UTC"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:428
+msgid "Clear logs"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:510
+msgid ""
+"Classic Checkout and the Checkout Block include optional VAT country and VAT "
+"ID fields. VIES-confirmed invalid IDs block checkout; an empty field does "
+"not trigger a check. When VIES is unavailable, the configured outage policy "
+"determines whether checkout can continue."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:655
+msgid ""
+"By default, Keep tax for domestic VAT IDs prevents tax removal when the "
+"WooCommerce taxable destination matches the store country. Turn this setting "
+"off only if your tax rules require domestic VAT-ID exemptions. The VAT ID and "
+"verification result are still recorded. When VIES is unavailable, checkout is "
+"allowed by default and tax remains unless the store enables removal for "
+"unverified IDs; the domestic safeguard also applies to that option. Enable "
+"Show the tax line when tax is zero in Settings to include a zero-value Tax/VAT "
+"line at checkout and in tax-exempt order totals. A confirmed-invalid VAT ID "
+"never removes tax. The "
+"plugin author is not a tax expert; ask your tax advisor or accountant to "
+"review your tax setup."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:512
+msgid ""
+"Customers can view, update, and remove their current VAT ID in My Account. "
+"An account update verifies the submitted value; an outage is recorded as "
+"unverified. Changing an account VAT ID does not change saved order snapshots."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:513
+msgid ""
+"Order billing details show the submitted VAT ID. The order VAT ID panel "
+"shows the latest result, billing country, authorization confirmation, local "
+"IP audit information when available, and earlier attempts. Users who can "
+"edit the order can make one bounded VIES recheck; it appends a result and "
+"does not change order taxes."
+msgstr ""
+
+#. translators: 1: link to VIES information, 2: link to the VIES privacy notice.
+#: classes/class-admin-ui-components.php:501
+#, php-format
+msgid ""
+"The VAT country prefix and number are sent to the European Commission VIES "
+"service for verification. When enabled, the name and address returned by "
+"VIES are shown temporarily during checkout and are not saved to customer or "
+"order records. The store saves the current customer VAT ID and verification "
+"result, plus order snapshots that can include billing country, authorization "
+"confirmation, and the customer IP address and country from WooCommerce local "
+"geolocation. WordPress personal-data export includes account data and order "
+"snapshots. Account erasure removes current customer VAT metadata; order "
+"snapshots remain with their orders and follow the store’s WooCommerce "
+"order-retention and erasure policy. Read the %1$s and its %2$s."
+msgstr ""
+
+#: classes/class-admin-privacy.php:218
+msgid "When enabled, the name and address returned by VIES are shown temporarily during checkout and are not saved to customer or order records."
+msgstr ""
+
+#: classes/class-admin-ui-components.php:517
+msgid "VIES information"
+msgstr ""
+
+#: classes/class-admin-ui-components.php:518
+msgid "privacy notice"
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:119
+#: classes/class-checkout-classic-checkout.php:104
+msgid "I confirm that I am authorized to use this VAT ID for this purchase."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:171
+msgid "VAT ID verification status for the current cart."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:175
+msgid "Whether the current VAT ID qualifies for tax exemption."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:179
+msgid "Whether tax remains in the calculated cart totals."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:239
+msgid ""
+"The checkout taxes could not be recalculated. Please try again before "
+"placing your order."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:379
+msgid ""
+"Please wait for the VAT verification and updated totals before placing your "
+"order."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:405
+#: classes/class-checkout-blocks-checkout.php:435
+#: classes/class-checkout-blocks-checkout.php:439
+#: classes/class-checkout-blocks-checkout.php:487
+#: classes/class-checkout-classic-checkout.php:182
+msgid "The checkout taxes could not be recalculated. Please try again."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:421
+msgid ""
+"Select a supported VAT country and wait for its verification before placing "
+"your order."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:445
+#: classes/class-checkout-classic-checkout.php:161
+msgid ""
+"VIES confirmed that this VAT ID is invalid. Correct it or remove it to "
+"continue checkout."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:449
+#: classes/class-checkout-classic-checkout.php:166
+msgid ""
+"VIES could not verify this VAT ID. This does not mean it is invalid. Please "
+"try again later or remove it to continue checkout."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:914
+msgid "Checking the VAT ID and updating checkout totals..."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:915
+msgid "Updating checkout totals..."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:916
+msgid ""
+"Checkout totals were recalculated, but the VAT verification result is "
+"unavailable."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:917
+msgid ""
+"VAT ID verified, but the exemption conditions were not met. Check the "
+"billing country, VAT country, and mismatch confirmation."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:918
+msgid "VAT ID verified; no tax remains in the current checkout totals."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:919
+msgid ""
+"VAT ID verified, but tax remains in the checkout totals. The store tax "
+"calculation needs review."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:920
+msgid ""
+"VAT ID verified, but the current checkout tax total could not be confirmed."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:921
+msgid "VIES confirmed that this VAT ID is invalid; tax was not removed."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:922
+msgid "VIES could not verify this VAT ID; tax was not removed."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:923
+msgid ""
+"VIES could not verify this VAT ID; no tax remains under the store tax "
+"settings."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:924
+msgid "VIES could not verify this VAT ID; tax remains in the checkout totals."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:925
+msgid ""
+"VIES could not verify this VAT ID, and the current checkout tax total could "
+"not be confirmed."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:926
+msgid ""
+"The VAT ID could not be checked. Check the VAT country and number format."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:927
+msgid ""
+"Checkout totals could not be refreshed. Please try again before placing your "
+"order."
+msgstr ""
+
+#: classes/class-checkout-classic-checkout.php:105
+#: classes/class-core-fields.php:64
+msgid ""
+"Shown when the VAT country differs from the billing country. Without "
+"confirmation, normal taxes apply."
+msgstr ""
+
+#: classes/class-core-fields.php:34
+msgid "Checkout when VIES is unavailable"
+msgstr ""
+
+#: classes/class-core-fields.php:35
+msgid "Choose whether checkout can continue when a VAT ID cannot be checked."
+msgstr ""
+
+#: classes/class-core-fields.php:38
+msgid "Allow checkout and mark the VAT ID unverified"
+msgstr ""
+
+#: classes/class-core-fields.php:39
+msgid "Block checkout until VIES responds"
+msgstr ""
+
+#: classes/class-core-fields.php:44
+msgid "Remove tax for an unverified VAT ID"
+msgstr ""
+
+#: classes/class-core-fields.php:45
+msgid "Off by default. A confirmed-invalid VAT ID must never remove tax."
+msgstr ""
+
+#: classes/class-core-fields.php:59
+msgid "Enter the VAT identification number without its country prefix."
+msgstr ""
+
+#: classes/class-core-fields.php:63
+msgid "I confirm that I am authorized to use this VAT ID for this purchase"
+msgstr ""
+
+#: classes/class-core-fields.php:78
+msgid "Customers will be able to update this field in My Account."
+msgstr ""
+
+#: classes/class-core-fields.php:110
+msgid "Austria (AT)"
+msgstr ""
+
+#: classes/class-core-fields.php:111
+msgid "Belgium (BE)"
+msgstr ""
+
+#: classes/class-core-fields.php:112
+msgid "Bulgaria (BG)"
+msgstr ""
+
+#: classes/class-core-fields.php:113
+msgid "Cyprus (CY)"
+msgstr ""
+
+#: classes/class-core-fields.php:114
+msgid "Czechia (CZ)"
+msgstr ""
+
+#: classes/class-core-fields.php:115
+msgid "Germany (DE)"
+msgstr ""
+
+#: classes/class-core-fields.php:116
+msgid "Denmark (DK)"
+msgstr ""
+
+#: classes/class-core-fields.php:117
+msgid "Estonia (EE)"
+msgstr ""
+
+#: classes/class-core-fields.php:118
+msgid "Spain (ES)"
+msgstr ""
+
+#: classes/class-core-fields.php:119
+msgid "Finland (FI)"
+msgstr ""
+
+#: classes/class-core-fields.php:120
+msgid "France (FR)"
+msgstr ""
+
+#: classes/class-core-fields.php:121
+msgid "Greece (EL)"
+msgstr ""
+
+#: classes/class-core-fields.php:122
+msgid "Croatia (HR)"
+msgstr ""
+
+#: classes/class-core-fields.php:123
+msgid "Hungary (HU)"
+msgstr ""
+
+#: classes/class-core-fields.php:124
+msgid "Ireland (IE)"
+msgstr ""
+
+#: classes/class-core-fields.php:125
+msgid "Italy (IT)"
+msgstr ""
+
+#: classes/class-core-fields.php:126
+msgid "Lithuania (LT)"
+msgstr ""
+
+#: classes/class-core-fields.php:127
+msgid "Luxembourg (LU)"
+msgstr ""
+
+#: classes/class-core-fields.php:128
+msgid "Latvia (LV)"
+msgstr ""
+
+#: classes/class-core-fields.php:129
+msgid "Malta (MT)"
+msgstr ""
+
+#: classes/class-core-fields.php:130
+msgid "Netherlands (NL)"
+msgstr ""
+
+#: classes/class-core-fields.php:131
+msgid "Poland (PL)"
+msgstr ""
+
+#: classes/class-core-fields.php:132
+msgid "Portugal (PT)"
+msgstr ""
+
+#: classes/class-core-fields.php:133
+msgid "Romania (RO)"
+msgstr ""
+
+#: classes/class-core-fields.php:134
+msgid "Sweden (SE)"
+msgstr ""
+
+#: classes/class-core-fields.php:135
+msgid "Slovenia (SI)"
+msgstr ""
+
+#: classes/class-core-fields.php:136
+msgid "Slovakia (SK)"
+msgstr ""
+
+#: classes/class-core-fields.php:137
+msgid "Northern Ireland (XI)"
+msgstr ""
+
+#: classes/class-core-logger.php:117
+msgid "A VAT ID could not be checked because the input was invalid."
+msgstr ""
+
+#: classes/class-core-logger.php:118
+msgid "The plugin could not connect to the VIES service."
+msgstr ""
+
+#: classes/class-core-logger.php:119
+msgid "The VIES service did not respond before the request timed out."
+msgstr ""
+
+#: classes/class-core-logger.php:120
+msgid "The VIES service temporarily limited verification requests."
+msgstr ""
+
+#: classes/class-core-logger.php:121
+msgid "The VIES service is currently unavailable."
+msgstr ""
+
+#: classes/class-core-logger.php:122
+msgid "The VIES service returned an unsuccessful response."
+msgstr ""
+
+#: classes/class-core-logger.php:123
+msgid ""
+"The VIES service rejected the VAT check request with HTTP 405 (Method Not "
+"Allowed)."
+msgstr ""
+
+#: classes/class-core-logger.php:124
+msgid "The VIES service returned an error while processing a request."
+msgstr ""
+
+#: classes/class-core-logger.php:125
+msgid "The VIES service returned a response that could not be read."
+msgstr ""
+
+#: classes/class-core-logger.php:126
+msgid ""
+"This server cannot read VIES responses because its XML parser is unavailable."
+msgstr ""
+
+#: classes/class-core-logger.php:127
+msgid "The customer VAT verification could not be saved."
+msgstr ""
+
+#: classes/class-core-logger.php:128
+msgid "The customer VAT verification could not be removed."
+msgstr ""
+
+#: classes/class-core-logger.php:129
+msgid ""
+"An order has invalid VAT verification history. Its existing history was left "
+"unchanged."
+msgstr ""
+
+#: classes/class-core-logger.php:130
+msgid "The order VAT verification could not be saved."
+msgstr ""
+
+#: classes/class-core-logger.php:131
+msgid ""
+"WooCommerce could not recalculate checkout taxes for an eligible VAT ID."
+msgstr ""
+
+#: classes/class-core-logger.php:132
+msgid "WooCommerce could not determine the tax destination, so tax was not removed for the VAT ID."
+msgstr ""
+
+#: classes/class-core-logger.php:135
+msgid "An unknown VAT ID Checker diagnostic event was recorded."
+msgstr ""
+
+#: classes/class-core-fields.php:34
+msgid "VAT ID checkout section"
+msgstr ""
+
+#: classes/class-core-fields.php:35
+msgid "Classic Checkout can place the fields in billing or order details. Checkout Block address fields appear in both billing and shipping sections."
+msgstr ""
+
+#: classes/class-core-fields.php:38
+msgid "Order details"
+msgstr ""
+
+#: classes/class-core-fields.php:39
+msgid "Billing address"
+msgstr ""
+
+#: classes/class-core-fields.php:44
+msgid "Show company details returned by VIES"
+msgstr ""
+
+#: classes/class-core-fields.php:45
+msgid "Show the available name and address under the VAT ID after a successful check. These details are not saved to the customer or order."
+msgstr ""
+
+#: classes/class-core-fields.php:52
+msgid "Keep tax for domestic VAT IDs"
+msgstr ""
+
+#: classes/class-core-fields.php:53
+msgid ""
+"Enabled by default. Keep normal taxes when the customer taxable country "
+"matches the store country, even when the VAT ID is valid."
+msgstr ""
+
+#: classes/class-core-fields.php:60
+msgid "Keep tax in selected countries (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:61
+msgid "Upgrade to Pro to keep tax for valid VAT IDs in selected customer tax countries beyond the store country."
+msgstr ""
+
+#: classes/class-core-fields.php:68
+msgid "Automatically retry unverified VAT IDs (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:69
+msgid "Upgrade to Pro to enable automatic retries."
+msgstr ""
+
+#: classes/class-core-fields.php:76
+msgid "Retry interval in hours (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:77
+msgid "Upgrade to Pro to configure retry timing."
+msgstr ""
+
+#: classes/class-core-fields.php:84
+msgid "Maximum retry attempts (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:85
+msgid "Upgrade to Pro to configure retry limits."
+msgstr ""
+
+#: classes/class-core-fields.php:92
+msgid "Statuses eligible for automatic rechecks (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:93
+msgid ""
+"Upgrade to Pro to choose whether scheduled rechecks include unverified "
+"results or pending and unverified results."
+msgstr ""
+
+#: classes/class-core-fields.php:96
+msgid "Pending only"
+msgstr ""
+
+#: classes/class-core-fields.php:97
+msgid "Unverified only"
+msgstr ""
+
+#: classes/class-core-fields.php:98
+msgid "Pending and unverified"
+msgstr ""
+
+#: classes/class-core-fields.php:105
+msgid "Alert on sustained VIES failures (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:106
+msgid ""
+"Upgrade to Pro to receive actionable admin alerts for sustained VIES outages "
+"and repeated failures."
+msgstr ""
+
+#: classes/class-core-fields.php:113
+msgid "Failure threshold before alerting (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:114
+msgid "Upgrade to Pro to set the threshold that filters out isolated VIES failures."
+msgstr ""
+
+#: classes/class-core-fields.php:121
+msgid "Cross-country risk review (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:122
+msgid ""
+"Upgrade to Pro to flag country mismatches for staff review. A mismatch is a "
+"risk signal, not proof of fraud."
+msgstr ""
+
+#: classes/class-core-fields.php:134
+msgid "Bulk recheck unresolved orders (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:135
+msgid ""
+"Upgrade to Pro for a paginated queue and bounded bulk rechecks of unresolved "
+"orders."
+msgstr ""
+
+#: classes/class-core-fields.php:141
+msgid "Verification reports and exports (Pro)"
+msgstr ""
+
+#: classes/class-core-fields.php:142
+msgid ""
+"Upgrade to Pro for date- and status-filtered reports with privacy-conscious, "
+"on-demand exports."
+msgstr ""
+
+#: classes/class-core-fields.php:50
+msgid "Show VAT ID on WooCommerce PDF Invoices & Packing Slips"
+msgstr ""
+
+#: classes/class-core-fields.php:51
+msgid "Adds the VAT ID to invoice documents when the WP Overnight plugin is active."
+msgstr ""
+
+#: classes/class-core-fields.php:56
+msgid "Show VAT ID on YITH PDF invoices"
+msgstr ""
+
+#: classes/class-core-fields.php:57
+msgid "Adds the VAT ID to invoice documents when YITH WooCommerce PDF Invoice is active."
+msgstr ""
+
+#: classes/class-core-fields.php:62
+msgid "Invoice VAT ID label"
+msgstr ""
+
+#: classes/class-core-fields.php:63
+msgid "The label shown next to the VAT ID on supported invoice documents."
+msgstr ""
+
+#: classes/class-checkout-classic-checkout.php:393
+msgid "Checking VAT ID details..."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:184
+msgid "VIES company name for the current valid VAT ID, when available."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php:188
+msgid "VIES company address for the current valid VAT ID, when available."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Active checkout flow"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Based on the Checkout page assigned in WooCommerce."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Checkout Block"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Checkout page not configured"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Checkout page not found"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Classic Checkout"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Last 24 hours"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Live overview of VAT ID verification activity and the checkout page configured in WooCommerce."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Total checks recorded"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Tracking begins when the first verification is recorded."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Tracking since %s."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "VIES outage behavior can be configured under Settings > VIES."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "Verification statistics are unavailable. Check the Logs subtab for details."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "%1$s valid, %2$s invalid, %3$s unverified"
+msgstr ""
+
+#: classes/class-core-logger.php
+msgid "The latest VAT verification could not be added to the dashboard statistics."
+msgstr ""
+
+#: classes/class-core-logger.php
+msgid "The VAT verification statistics could not be read because the saved data is malformed."
+msgstr ""
+
+#: classes/class-core-logger.php
+msgid "The Pro license service returned an unusable or unsuccessful response."
+msgstr ""
+
+#: classes/class-core-logger.php
+msgid "The Pro update service could not provide valid update information."
+msgstr ""
