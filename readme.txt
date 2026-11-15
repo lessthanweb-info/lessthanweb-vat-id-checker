@@ -1,34 +1,49 @@
 === lessthanweb VAT ID Checker ===
 Contributors: lessthanweb
-Tags: vat, vat id, vies, tax exemption, woocommerce
+Tags: vat, vat id, eu vat, vies, woocommerce
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Verify customer VAT IDs at checkout and in My Account with the European Commission's VIES service.
+Check customer VAT IDs at checkout with the European Commission's VIES service, and let customers update their VAT ID in My Account.
 
 == Description ==
 
-lessthanweb VAT ID Checker adds optional VAT country and VAT ID fields to WooCommerce Classic Checkout and Checkout Block. It checks submitted values server-side with the European Commission's VAT Information Exchange System (VIES), and lets customers update their current VAT ID in My Account.
+Add optional VAT country and VAT ID fields to WooCommerce Classic Checkout or Checkout Block, and let customers update their VAT ID in My Account. The plugin checks VAT IDs with the European Commission's VIES service.
 
-Confirmed-invalid VAT IDs never remove tax. A confirmed-valid VAT ID can qualify for tax removal when the store's tax configuration and country rules allow it. **Keep tax for domestic VAT IDs** is enabled by default and retains normal taxes when the WooCommerce taxable country matches the store's base country; store owners can disable it when their rules require domestic VAT-ID exemptions. The VAT ID and verification result are recorded either way. When the VAT country differs from the billing country, the customer must confirm authorization before the plugin can remove tax. Store administrators choose whether checkout is allowed when VIES cannot verify a VAT ID; unverified IDs are not treated as invalid.
+Tax removal depends on your store's settings and the rules for the customer's country. By default, customers taxed in your store's base country still pay tax, and an invalid VAT ID never removes tax. If VIES cannot check an ID, you choose whether checkout can continue; an unverified ID is not treated as invalid, and tax stays on by default. Customers must confirm they are authorized to use a VAT ID from a different country than their billing address before tax can be removed.
 
-The plugin stores the current customer verification and order verification history through WordPress and WooCommerce APIs. Order audit details can include the submitted VAT ID, verification status and time, billing country, and (when available) the customer's IP address and its country from WooCommerce local geolocation. The plugin also provides WordPress personal-data export and erasure support and suggests privacy-policy text.
+Store owners can review VAT ID checks with each order, including the submitted ID, result, check time, and billing country. When available, order details also show the customer's IP address and country. Customer VAT details are included in privacy exports and removed when account data is erased. Order records follow your store's WooCommerce retention and erasure settings. The plugin also provides suggested privacy-policy text.
 
-The VAT country prefix and number are sent to the European Commission's VIES service for verification. See the [VIES information](https://ec.europa.eu/taxation_customs/vies/) and its [privacy notice](https://ec.europa.eu/taxation_customs/vies/#/disclaimer). The plugin does not send customer IP addresses to VIES.
+To check a VAT ID, the plugin sends its country code and number to the European Commission's VIES service. The customer's IP address is not sent to VIES. See the [VIES information](https://ec.europa.eu/taxation_customs/vies/) and its [privacy notice](https://ec.europa.eu/taxation_customs/vies/#/disclaimer).
 
-Administrators can choose whether checkout shows the company name and address returned by VIES after a valid check. These details are shown only during checkout and are not saved to customer or order records. Checkout fields can be placed in order details or the billing section; Checkout Block address fields appear in both billing and shipping sections.
+You can choose whether checkout shows the company name and address returned by VIES after a valid check. These details appear only during checkout and are not saved to customer or order records. Choose whether checkout fields appear with the order details or billing address. Checkout Block address fields appear in both billing and shipping sections.
 
-Optional settings add the saved VAT ID to invoices from WooCommerce PDF Invoices & Packing Slips by WP Overnight or YITH WooCommerce PDF Invoice. Each integration is independently disabled by default, and the invoice label can be customized.
+Optional integrations can add the saved VAT ID to invoices created with PDF Invoices & Packing Slips for WooCommerce by WP Overnight or YITH WooCommerce PDF Invoice & Shipping List. Both are off by default, and you can customize the invoice label.
 
-Diagnostic history is limited to 100 entries and expires after 30 days. It does not contain full VAT IDs or customer IP addresses. Customer VAT data is removed when account data is erased. Order snapshots follow the store's WooCommerce order-retention and erasure policy.
+You can also choose to show a Tax/VAT line when the amount is zero, including at checkout and in order totals and emails.
 
-This plugin does not provide tax or legal advice, and its authors are not tax experts. Store owners are responsible for confirming their tax settings and VAT treatment with a qualified tax advisor or accountant.
+Troubleshooting logs keep up to 100 entries for 30 days and do not include full VAT IDs or customer IP addresses.
 
-This is the free edition and includes essential VAT ID verification and tax handling. Advanced features, when available, are provided separately in a Pro edition.
+This plugin is not tax or legal advice. Check your tax settings and VAT treatment with a qualified tax advisor or accountant.
+
+This free edition includes VAT ID checks and tax handling. The optional Pro edition adds reporting and workflow tools for stores managing larger volumes of checks.
+
+== Upgrade to Pro ==
+
+Upgrade to lessthanweb VAT ID Checker Pro to add tools for handling verification work across your store:
+
+* **Scheduled rechecks and retry controls** for eligible unresolved verification results, with configurable intervals and retry limits.
+* **A filterable recheck queue** to review and bulk recheck selected orders, with bounded processing and clear results.
+* **Filtered reports and CSV exports** for verification outcomes, unresolved work, and repeat verification history.
+* **VIES failure alerts** when service failures meet your configured threshold.
+* **Country-specific tax retention** to keep normal taxes for selected customer tax destinations, even when a VAT ID is valid.
+* **Cross-country risk review** to compare the VAT country, billing country, and locally available IP geolocation country. These comparisons are staff review signals only; Pro does not show the customer's IP address or change VAT validity, checkout, or tax decisions.
+
+Pro is a separate add-on and requires this free plugin to remain active.
 
 == Requirements ==
 
@@ -58,6 +73,10 @@ No. Tax removal depends on the store's tax configuration and eligibility conditi
 
 The plugin supports WooCommerce Classic Checkout and Checkout Block, as well as VAT ID display and updates in My Account.
 
+= Where can I review verification results or troubleshoot problems? =
+
+Open **WooCommerce > Vat ID**. Overview shows the configured checkout flow and verification counts. Verification history shows the latest result for each order, while the order's VAT ID panel shows earlier attempts. Users who can edit an order can ask VIES to check its saved VAT ID again; this adds a new result but does not change the order's taxes. Overview > Logs lists technical diagnostic reasons and keeps up to 100 entries for 30 days.
+
 = Can I change where the checkout VAT fields appear? =
 
 Yes. The fields can appear in order details or in the billing address section. The Checkout Block API places address fields in both billing and shipping sections.
@@ -68,7 +87,7 @@ Yes. Enable the setting to show the returned company name and address after a va
 
 = Which invoice plugins are supported? =
 
-The plugin has optional integrations for WooCommerce PDF Invoices & Packing Slips by WP Overnight and YITH WooCommerce PDF Invoice. Both integrations are disabled by default and use the saved VAT ID and configurable label.
+The plugin has optional integrations for PDF Invoices & Packing Slips for WooCommerce by WP Overnight and YITH WooCommerce PDF Invoice & Shipping List. Both integrations are disabled by default and use the saved VAT ID and configurable label.
 
 = What data is sent to VIES? =
 
@@ -84,10 +103,16 @@ No. Store owners must ask a qualified tax advisor or accountant to review their 
 
 == Changelog ==
 
+= 1.0.1 =
+* Add an order verification details hook after the IP country for each attempt.
+
 = 1.0.0 =
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Update to add the public order verification details hook.
 
 = 1.0.0 =
 Initial release.

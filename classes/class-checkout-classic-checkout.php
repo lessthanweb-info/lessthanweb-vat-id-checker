@@ -261,6 +261,7 @@ class Classic_Checkout {
 		$this->verification_result = $result;
 		$this->verification_country = $submitted_country;
 		$this->verification_number = $normalized_number;
+		
 		// Keep domestic orders taxable even when the submitted VAT ID is valid or the outage option allows removal.
 		$this->remove_tax_for_this_order = ( $result->status === Verification_Status::VALID || ( $result->status === Verification_Status::UNVERIFIED && $this->is_unverified_tax_removal_enabled() ) )
 			&& ( ! $country_mismatch || $confirmation_checked )

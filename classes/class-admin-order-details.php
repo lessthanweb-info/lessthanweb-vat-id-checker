@@ -14,6 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 use lessthanweb\Vat_ID_Checker\Core\Fields;
+use lessthanweb\Vat_ID_Checker\Core\Hooks;
 use lessthanweb\Vat_ID_Checker\Core\Logger;
 use lessthanweb\Vat_ID_Checker\Core\Vat_ID_Persistence;
 use lessthanweb\Vat_ID_Checker\Core\Verification_Result;
@@ -123,6 +124,7 @@ class Order_Details {
 			'options' => $country_options,
 			'value' => $country_value,
 		];
+
 		$admin_fields[ $number_meta_key ] = [
 			'id' => $number_meta_key,
 			'label' => isset( $vat_number['label'] ) && is_string( $vat_number['label'] ) ? $vat_number['label'] : __( 'VAT ID', 'lessthanweb-vat-id-checker' ),
@@ -270,16 +272,21 @@ class Order_Details {
 
 		if ( $history === [] ) {
 			echo '<p>' . esc_html__( 'This order has no VAT ID verification history.', 'lessthanweb-vat-id-checker' ) . '</p>';
+
 			return;
 		}
 
 		// Put the newest attempt first so an old result cannot appear current.
 		$latest_record = $history[ count( $history ) - 1 ];
+
 		echo '<h3>' . esc_html__( 'Latest verification', 'lessthanweb-vat-id-checker' ) . '</h3>';
+
 		$this->render_record_details( $latest_record );
 
 		if ( count( $history ) > 1 ) {
-			echo '<h3>' . esc_html__( 'Previous attempts', 'lessthanweb-vat-id-checker' ) . '</h3>';
+			// Keep older results out of the way until the user asks to inspect them.
+			echo '<details class="lessthanweb-vat-id-checker-previous-attempts"><summary><strong>' . esc_html__( 'Previous attempts', 'lessthanweb-vat-id-checker' ) . '</strong></summary>';
+			
 			echo '<ol>';
 
 			foreach ( array_reverse( array_slice( $history, 0, -1 ) ) as $record ) {
@@ -288,7 +295,7 @@ class Order_Details {
 				echo '</li>';
 			}
 
-			echo '</ol>';
+			echo '</ol></details>';
 		}
 
 		$this->render_recheck_button( $order, $latest_record );
@@ -309,6 +316,7 @@ class Order_Details {
 				[ 'message' => __( 'A valid order is required for a VAT ID recheck.', 'lessthanweb-vat-id-checker' ) ],
 				400
 			);
+
 			return;
 		}
 
@@ -318,6 +326,7 @@ class Order_Details {
 				[ 'message' => __( 'The security check failed. Refresh the page and try again.', 'lessthanweb-vat-id-checker' ) ],
 				403
 			);
+
 			return;
 		}
 
@@ -328,6 +337,7 @@ class Order_Details {
 				[ 'message' => __( 'The order could not be found.', 'lessthanweb-vat-id-checker' ) ],
 				404
 			);
+
 			return;
 		}
 
@@ -337,6 +347,7 @@ class Order_Details {
 				[ 'message' => __( 'You do not have permission to recheck this order.', 'lessthanweb-vat-id-checker' ) ],
 				403
 			);
+
 			return;
 		}
 
@@ -347,6 +358,7 @@ class Order_Details {
 				[ 'message' => __( 'The VAT ID could not be rechecked or its result could not be saved.', 'lessthanweb-vat-id-checker' ) ],
 				400
 			);
+
 			return;
 		}
 
@@ -357,6 +369,7 @@ class Order_Details {
 				[ 'message' => __( 'The VAT ID could not be rechecked or its result could not be saved.', 'lessthanweb-vat-id-checker' ) ],
 				500
 			);
+
 			return;
 		}
 
@@ -367,12 +380,10 @@ class Order_Details {
 			default => __( 'VIES could not verify this VAT ID. The result was added to the order history.', 'lessthanweb-vat-id-checker' ),
 		};
 
-		wp_send_json_success(
-			[
-				'status' => $status,
-				'message' => $message,
-			]
-		);
+		wp_send_json_success( [
+			'status' => $status,
+			'message' => $message,
+		] );
 	}
 
 	/**
@@ -384,7 +395,6 @@ class Order_Details {
 	 */
 	private function render_record_details( array $record ): void {
 		// Keep customer and audit values escaped while displaying the latest evidence together.
-		echo '<dl>';
 
 		// Display the VAT number and status first.
 		$this->render_detail( __( 'VAT ID', 'lessthanweb-vat-id-checker' ), $record['country_prefix'] . $record['vat_number'] );
@@ -398,7 +408,7 @@ class Order_Details {
 		// Display the timestamp of when the check was performed.
 		$this->render_detail( __( 'Checked', 'lessthanweb-vat-id-checker' ), $this->format_timestamp( $record['checked_at'] ) );
 		$this->render_detail( __( 'Billing country', 'lessthanweb-vat-id-checker' ), $record['billing_country'] !== '' ? $record['billing_country'] : __( 'Unknown', 'lessthanweb-vat-id-checker' ) );
-		
+
 		// Display whether the mismatch was acknowledged by the customer.
 		if ( isset( $record['mismatch_acknowledged'] ) && $record['mismatch_acknowledged'] === true ) {
 			$this->render_detail( __( 'Authorization confirmed', 'lessthanweb-vat-id-checker' ), __( 'Yes', 'lessthanweb-vat-id-checker' ) );
@@ -406,12 +416,19 @@ class Order_Details {
 
 		$this->render_detail( __( 'Customer IP address', 'lessthanweb-vat-id-checker' ), isset( $record['customer_ip'] ) && is_string( $record['customer_ip'] ) && $record['customer_ip'] !== '' ? $record['customer_ip'] : __( 'Unknown', 'lessthanweb-vat-id-checker' ) );
 		$this->render_detail( __( 'IP country', 'lessthanweb-vat-id-checker' ), isset( $record['ip_country'] ) && is_string( $record['ip_country'] ) && $record['ip_country'] !== '' ? $record['ip_country'] : __( 'Unknown', 'lessthanweb-vat-id-checker' ) );
-		
-		echo '</dl>';
+
+		// Expose only the country context needed by extensions, never the VAT ID or IP address.
+		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Hook name is a prefixed class constant.
+		do_action( Hooks::ACTION_ORDER_VERIFICATION_DETAILS_AFTER_IP_COUNTRY, [
+			'country_prefix' => $record['country_prefix'],
+			'billing_country' => $record['billing_country'],
+			'ip_country' => isset( $record['ip_country'] ) && is_string( $record['ip_country'] ) ? $record['ip_country'] : '',
+			'checked_at' => $record['checked_at'],
+		] );
 	}
 
 	/**
-	 * Render one escaped definition-list row.
+	 * Render one escaped order detail row.
 	 *
 	 * @param	string	$label	Field label.
 	 * @param	string	$value	Field value.
@@ -419,8 +436,8 @@ class Order_Details {
 	 * @since	1.0.0
 	 */
 	private function render_detail( string $label, string $value ): void {
-		// Keep labels and saved customer values safe in the WooCommerce admin.
-		echo '<dt>' . esc_html( $label ) . '</dt><dd>' . esc_html( $value ) . '</dd>';
+		// Keep each escaped value below its emphasized label within one paragraph.
+		echo '<p class="lessthanweb-vat-id-checker-order-detail"><strong>' . esc_html( $label ) . '</strong><br><span>' . esc_html( $value ) . '</span></p>';
 	}
 
 	/**

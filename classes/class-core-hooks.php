@@ -125,6 +125,19 @@ class Hooks {
 	public const ACTION_VERIFICATION_COMPLETED = 'lessthanweb_vat_id_checker_verification_completed';
 
 	/**
+	 * Action fired in the order verification details after the IP country.
+	 *
+	 * It fires once for each rendered order verification record, including the
+	 * latest attempt and each previous attempt inside Free's collapsed history.
+	 * Receives only the record's VAT country prefix, billing country, IP country,
+	 * and check timestamp. It is intended for supplemental admin details.
+	 *
+	 * @param	array	$review_context	Country values and timestamp for this attempt.
+	 * @since	1.0.1
+	 */
+	public const ACTION_ORDER_VERIFICATION_DETAILS_AFTER_IP_COUNTRY = 'lessthanweb_vat_id_checker_order_verification_details_after_ip_country';
+
+	/**
 	 * Action fired inside the admin page wrapper before the page title.
 	 *
 	 * Use this to render supplemental page-level UI. This action receives the

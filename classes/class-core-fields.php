@@ -146,15 +146,15 @@ class Fields {
 				'invoice_wpo_enabled' => [
 					'section' => 'invoices',
 					'type' => 'toggle',
-					'label' => __( 'Show VAT ID on WooCommerce PDF Invoices & Packing Slips', 'lessthanweb-vat-id-checker' ),
+					'label' => __( 'Show VAT ID on PDF Invoices & Packing Slips for WooCommercew', 'lessthanweb-vat-id-checker' ),
 					'description' => __( 'Adds the VAT ID to invoice documents when the WP Overnight plugin is active.', 'lessthanweb-vat-id-checker' ),
 					'default' => false,
 				],
 				'invoice_yith_enabled' => [
 					'section' => 'invoices',
 					'type' => 'toggle',
-					'label' => __( 'Show VAT ID on YITH PDF invoices', 'lessthanweb-vat-id-checker' ),
-					'description' => __( 'Adds the VAT ID to invoice documents when YITH WooCommerce PDF Invoice is active.', 'lessthanweb-vat-id-checker' ),
+					'label' => __( 'Show VAT ID on YITH WooCommerce PDF Invoice & Shipping List invoices', 'lessthanweb-vat-id-checker' ),
+					'description' => __( 'Adds the VAT ID to invoice documents when YITH WooCommerce PDF Invoice & Shipping List is active.', 'lessthanweb-vat-id-checker' ),
 					'default' => false,
 				],
 				'invoice_vat_label' => [

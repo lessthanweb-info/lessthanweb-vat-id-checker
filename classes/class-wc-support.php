@@ -42,7 +42,7 @@ class Support {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 
 				'custom_order_tables', 
-				LESSTHANWEB_VAT_ID_CHECKER_DIR . LESSTHANWEB_VAT_ID_CHECKER_FILE,
+				LESSTHANWEB_VAT_ID_CHECKER_DIR . LESSTHANWEB_VAT_ID_CHECKER_PLUGIN_FILENAME,
 				true
 			);
         }

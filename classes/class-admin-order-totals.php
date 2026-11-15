@@ -91,6 +91,7 @@ class Order_Totals {
 				'value' => wc_price( $order->get_total_tax(), [ 'currency' => $order->get_currency() ] ),
 			],
 		];
+		
 		$order_total_position = array_search( 'order_total', array_keys( $total_rows ), true );
 
 		// Keep the tax row in the standard position immediately before the final total.

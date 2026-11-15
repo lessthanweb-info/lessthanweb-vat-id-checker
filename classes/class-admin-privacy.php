@@ -111,15 +111,13 @@ class Privacy {
 		}
 
 		// Query order CRUD objects so the exporter works with both order storage modes.
-		$orders = wc_get_orders(
-			[
-				'customer_id' => (int) $user->ID,
-				'limit' => self::ORDERS_PER_PAGE,
-				'page' => $page,
-				'paginate' => false,
-				'return' => 'objects',
-			]
-		);
+		$orders = wc_get_orders( [
+			'customer_id' => (int) $user->ID,
+			'limit' => self::ORDERS_PER_PAGE,
+			'page' => $page,
+			'paginate' => false,
+			'return' => 'objects',
+		] );
 
 		foreach ( $orders as $order ) {
 			if ( ! $order instanceof \WC_Order ) {
@@ -343,19 +341,18 @@ class Privacy {
 	 */
 	private function has_retained_order_data( int $customer_id ): bool {
 		// Use WooCommerce's CRUD query so the check works with HPOS and classic storage.
-		$orders = wc_get_orders(
-			[
-				'customer_id' => $customer_id,
-				'limit' => 1,
-				'return' => 'objects',
-				'meta_query' => [
-					[
-						'key' => Vat_ID_Persistence::ORDER_META_KEY,
-						'compare' => 'EXISTS',
-					],
+		$orders = wc_get_orders( [
+			'customer_id' => $customer_id,
+			'limit' => 1,
+			'return' => 'objects',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required to find orders retaining VAT audit data.
+			'meta_query' => [
+				[
+					'key' => Vat_ID_Persistence::ORDER_META_KEY,
+					'compare' => 'EXISTS',
 				],
-			]
-		);
+			],
+		] );
 
 		return is_array( $orders ) && $orders !== [];
 	}

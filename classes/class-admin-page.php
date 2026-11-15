@@ -411,10 +411,12 @@ class Page {
 				'unverified' => __( 'Unverified', 'lessthanweb-vat-id-checker' ),
 			],
 			'help' => [
-				'checkout' => __( 'Checkout field and validation', 'lessthanweb-vat-id-checker' ),
-				'tax' => __( 'Tax removal and VIES outages', 'lessthanweb-vat-id-checker' ),
+				'setup' => __( 'Settings and invoices', 'lessthanweb-vat-id-checker' ),
+				'checkout' => __( 'Checkout and validation', 'lessthanweb-vat-id-checker' ),
+				'tax' => __( 'Tax and VIES outages', 'lessthanweb-vat-id-checker' ),
 				'account' => __( 'My Account VAT ID', 'lessthanweb-vat-id-checker' ),
 				'orders' => __( 'Order details and history', 'lessthanweb-vat-id-checker' ),
+				'activity' => __( 'Dashboard and logs', 'lessthanweb-vat-id-checker' ),
 				'privacy' => __( 'Privacy and data handling', 'lessthanweb-vat-id-checker' ),
 			],
 		];

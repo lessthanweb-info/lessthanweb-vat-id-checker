@@ -50,13 +50,10 @@ class Vies_Client {
 		if ( ! $this->has_valid_input_shape( $country_code, $vat_number ) ) {
 			$result = $this->unverified( Verification_Reason::INVALID_INPUT );
 		} else {
-			$request_body = json_encode(
-				[
-					'countryCode' => $country_code,
-					'vatNumber' => $vat_number,
-				],
-				JSON_THROW_ON_ERROR
-			);
+			$request_body = json_encode( [
+				'countryCode' => $country_code,
+				'vatNumber' => $vat_number,
+			], JSON_THROW_ON_ERROR );
 
 			$request_args = [
 				'timeout' => self::REQUEST_TIMEOUT,

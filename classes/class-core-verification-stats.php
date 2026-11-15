@@ -143,6 +143,7 @@ class Verification_Stats {
 			Verification_Status::INVALID->value => 0,
 			Verification_Status::UNVERIFIED->value => 0,
 		];
+		
 		$cutoff = time() - self::WINDOW_SECONDS;
 
 		// Count only events whose timestamps are within the exact rolling window.

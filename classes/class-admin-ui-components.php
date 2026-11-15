@@ -120,6 +120,7 @@ class Components {
 		echo '<section class="lessthanweb-vat-id-checker-top-panel" id="' . esc_attr( $panel_id ) . '" role="tabpanel" aria-labelledby="lessthanweb-vat-id-checker-tab-' . esc_attr( $tab_key ) . '"' . ( $is_active ? '' : ' hidden' ) . '>';
 		echo '<h2 class="screen-reader-text">' . esc_html( $tab_label ) . '</h2>';
 		echo '<div class="lessthanweb-vat-id-checker-layout">';
+		echo '<div class="lessthanweb-vat-id-checker-sidebar">';
 		echo '<div class="lessthanweb-vat-id-checker-subtabs" role="tablist" aria-label="' . esc_attr( $tab_label ) . '">';
 
 		foreach ( $subtabs as $subtab_key => $subtab_label ) {
@@ -130,6 +131,16 @@ class Components {
 			echo '<button type="button" class="lessthanweb-vat-id-checker-subtab' . ( $subtab_active ? ' is-active' : '' ) . '" id="' . esc_attr( $subtab_id ) . '" role="tab" aria-controls="' . esc_attr( $content_id ) . '" aria-selected="' . ( $subtab_active ? 'true' : 'false' ) . '" tabindex="' . ( $subtab_active ? '0' : '-1' ) . '" data-subtab-key="' . esc_attr( $subtab_key ) . '">' . esc_html( $subtab_label ) . '</button>';
 		}
 
+		echo '</div>';
+		// Keep support links alongside the navigation, outside the tablist.
+		echo '<aside class="lessthanweb-vat-id-checker-support-card" aria-label="' . esc_attr__( 'Need help?', 'lessthanweb-vat-id-checker' ) . '">';
+		echo '<h2>' . esc_html__( 'Need help?', 'lessthanweb-vat-id-checker' ) . '</h2>';
+		echo '<p>' . esc_html__( 'Browse the documentation or contact us if you need a hand.', 'lessthanweb-vat-id-checker' ) . '</p>';
+		echo '<div class="lessthanweb-vat-id-checker-support-links">';
+		echo '<a href="' . esc_url( 'https://www.lessthanweb.com/docs/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Documentation', 'lessthanweb-vat-id-checker' ) . '</a>';
+		echo '<a href="' . esc_url( 'https://www.lessthanweb.com/support/' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Contact us', 'lessthanweb-vat-id-checker' ) . '</a>';
+		echo '</div>';
+		echo '</aside>';
 		echo '</div>';
 		echo '<div class="lessthanweb-vat-id-checker-content pico">';
 
@@ -356,6 +367,7 @@ class Components {
 	 */
 	private function render_verification_history( bool $unverified_only ): void {
 		$description = $unverified_only ? __( 'Orders whose latest saved VIES result is unverified.', 'lessthanweb-vat-id-checker' ) : __( 'The latest saved VIES result for each order.', 'lessthanweb-vat-id-checker' );
+		
 		echo '<p>' . esc_html( $description ) . '</p>';
 
 		// Filter only after loading shared rows so both subtabs use one bounded WooCommerce query.
@@ -371,6 +383,7 @@ class Components {
 		// Keep an empty history explicit instead of rendering a blank table.
 		if ( $entries === [] ) {
 			$message = $unverified_only ? __( 'There are no orders with an unverified latest result.', 'lessthanweb-vat-id-checker' ) : __( 'There are no VAT ID verification records yet.', 'lessthanweb-vat-id-checker' );
+			
 			echo '<p>' . esc_html( $message ) . '</p>';
 
 			return;
@@ -420,6 +433,7 @@ class Components {
 			'orderby' => 'date',
 			'order' => 'DESC',
 			'return' => 'objects',
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Required to find orders with verification history.
 			'meta_query' => [
 				[
 					'key' => Vat_ID_Persistence::ORDER_META_KEY,
@@ -444,8 +458,7 @@ class Components {
 
 			// Use the latest well-formed snapshot, matching the order audit panel.
 			foreach ( array_reverse( $history ) as $record ) {
-				if (
-					! is_array( $record )
+				if ( ! is_array( $record )
 					|| ! isset( $record['country_prefix'], $record['vat_number'], $record['status'], $record['checked_at'] )
 					|| ! is_string( $record['country_prefix'] )
 					|| ! is_string( $record['vat_number'] )
@@ -543,7 +556,9 @@ class Components {
 		echo '</ol>';
 		echo '<form class="lessthanweb-vat-id-checker-clear-logs" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">';
 		echo '<input type="hidden" name="action" value="' . esc_attr( Page::CLEAR_LOGS_ACTION ) . '">';
+
 		wp_nonce_field( Page::CLEAR_LOGS_NONCE_ACTION );
+
 		echo '<button type="submit" class="button button-secondary">' . esc_html__( 'Clear logs', 'lessthanweb-vat-id-checker' ) . '</button>';
 		echo '</form>';
 	}
@@ -575,6 +590,7 @@ class Components {
 			}
 
 			$field_value = ! $is_pro_only && array_key_exists( $field_key, $saved_values ) && is_scalar( $saved_values[ $field_key ] ) ? $saved_values[ $field_key ] : $value;
+			
 			$input_name = 'settings[' . $field_key . ']';
 
 			if ( $type === 'notice' ) {
@@ -622,6 +638,7 @@ class Components {
 				}
 
 				echo disabled( ! $editable || $is_pro_only, true, false ) . '>';
+				
 				$options = isset( $field['options'] ) && is_array( $field['options'] ) ? $field['options'] : [];
 
 				foreach ( $options as $option_value => $option_label ) {
@@ -666,13 +683,59 @@ class Components {
 	private function render_help_content( string $subtab_key ): void {
 		// Keep feature guidance available in the admin without relying on external documentation.
 		$help = [
-			'checkout' => __( 'Classic Checkout and the Checkout Block include optional VAT country and VAT ID fields. VIES-confirmed invalid IDs block checkout; an empty field does not trigger a check. When VIES is unavailable, the configured outage policy determines whether checkout can continue.', 'lessthanweb-vat-id-checker' ),
-			'tax' => __( 'By default, Keep tax for domestic VAT IDs prevents tax removal when the WooCommerce taxable destination matches the store country. Turn this setting off only if your tax rules require domestic VAT-ID exemptions. The VAT ID and verification result are still recorded. When VIES is unavailable, checkout is allowed by default and tax remains unless the store enables removal for unverified IDs; the domestic safeguard also applies to that option. Enable Show the tax line when tax is zero in Settings to include a zero-value Tax/VAT line at checkout and in tax-exempt order totals. A confirmed-invalid VAT ID never removes tax. The plugin author is not a tax expert; ask your tax advisor or accountant to review your tax setup.', 'lessthanweb-vat-id-checker' ),
-			'account' => __( 'Customers can view, update, and remove their current VAT ID in My Account. An account update verifies the submitted value; an outage is recorded as unverified. Changing an account VAT ID does not change saved order snapshots.', 'lessthanweb-vat-id-checker' ),
-			'orders' => __( 'Order billing details show the submitted VAT ID. The order VAT ID panel shows the latest result, billing country, authorization confirmation, local IP audit information when available, and earlier attempts. Users who can edit the order can make one bounded VIES recheck; it appends a result and does not change order taxes.', 'lessthanweb-vat-id-checker' ),
+			'setup' => __(
+				'<p>Open <strong>WooCommerce &gt; Vat ID &gt; Settings</strong> to configure the plugin. Save your changes at the bottom of each settings section.</p>
+				<h3>General and VIES settings</h3>
+				<p>Under <strong>General</strong>, choose whether Classic Checkout shows the VAT fields in Order details or the Billing address. The Checkout Block places address fields in its billing and shipping sections. You can also choose whether to show a zero-value Tax/VAT line when no tax is charged.</p>
+				<p>Under <strong>VIES</strong>, you can choose whether to show a company name and address returned by VIES after a successful check. These details appear only during checkout and are not saved.</p>
+				<h3>Invoice settings</h3>
+				<p>Under <strong>Invoices</strong>, enable the WP Overnight or YITH invoice integration if that plugin is installed. Each integration is off by default. You can change the label printed next to the saved VAT ID. The VAT ID appears on invoices, not packing slips.</p>
+				<p>Settings marked <strong>Pro</strong> require the separate Pro add-on.</p>',
+				'lessthanweb-vat-id-checker'
+			),
+			'checkout' => __(
+				'<p>Classic Checkout and the Checkout Block can show optional VAT country and VAT ID fields. Customers choose the VAT country separately and enter the VAT number without its country prefix. Leaving the VAT ID blank does not send a check to VIES.</p>
+				<p>After a customer submits a VAT ID, the plugin asks the European Commission VIES service to check it. The result means:</p>
+				<ul>
+					<li><strong>Valid:</strong> VIES confirmed the VAT ID is valid.</li>
+					<li><strong>Invalid:</strong> VIES confirmed the VAT ID is invalid. Checkout is blocked and tax is not removed.</li>
+					<li><strong>Unverified:</strong> VIES could not give a clear answer, for example because the service was unavailable. This does not mean the VAT ID is invalid.</li>
+				</ul>
+				<p>If the VAT country is different from the billing country, the customer must confirm that they are allowed to use that VAT ID for the purchase before the plugin can remove tax. Without that confirmation, normal taxes remain.</p>',
+				'lessthanweb-vat-id-checker'
+			),
+			'tax' => __(
+				'<p>A valid VAT ID does not automatically make an order tax-free. The result also depends on your WooCommerce tax setup and the customer tax destination.</p>
+				<ul>
+					<li><strong>Domestic customers:</strong> By default, the plugin keeps normal taxes when the customer tax destination is in the same country as the store, even if VIES confirms the VAT ID is valid. This is controlled by <strong>Keep tax for domestic VAT IDs</strong>. Turn it off only if your tax advisor confirms your rules require domestic VAT-ID exemptions.</li>
+					<li><strong>VIES outages:</strong> In <strong>Settings &gt; VIES</strong>, choose whether checkout can continue when VIES cannot check a VAT ID. The default is to allow checkout and mark the result unverified. A separate setting can allow tax removal for unverified IDs, but it is off by default. When the domestic safeguard is on, it still keeps tax for domestic customers.</li>
+					<li><strong>Zero-tax display:</strong> Turn on <strong>Show the tax line when tax is zero</strong> under <strong>Settings &gt; General</strong> to show a zero-value Tax/VAT line in checkout, order totals, and emails, including for tax-exempt orders.</li>
+				</ul>
+				<p>A confirmed-invalid VAT ID never removes tax. This plugin does not provide tax or legal advice. Ask your tax advisor or accountant to review your tax setup and how the plugin applies it.</p>',
+				'lessthanweb-vat-id-checker'
+			),
+			'account' => __(
+				'<p>Customers can view, update, or remove their current VAT ID in <strong>My Account</strong>. They choose the VAT country and enter the number separately.</p>
+				<p>When a customer updates their VAT ID, the plugin checks it with VIES. If VIES cannot give a clear answer, the result is saved as unverified. Removing the VAT ID clears the customer account record.</p>
+				<p>Changing or removing an account VAT ID does not change VAT details already saved with earlier orders.</p>',
+				'lessthanweb-vat-id-checker'
+			),
+			'orders' => __(
+				'<p>Order billing details show the VAT ID submitted for that order. The VAT ID panel shows the latest result, any available explanation, the billing country, and any authorization confirmation recorded when the VAT and billing countries differed. It also shows the customer IP address and country when WooCommerce local geolocation provides them.</p>
+				<p>Earlier checks are listed under <strong>Previous attempts</strong>. To check the saved VAT ID again, use the recheck button in the order panel. Each recheck adds a new result to the history and does not change the order taxes. You must have permission to edit the order to recheck it.</p>',
+				'lessthanweb-vat-id-checker'
+			),
+			'activity' => __(
+				'<p><strong>Overview &gt; Summary</strong> shows the checkout flow assigned in WooCommerce, verification counts for the last 24 hours, and the total checks recorded since tracking began.</p>
+				<p><strong>Verification history &gt; Recent checks</strong> shows the latest saved result for each order. Choose <strong>Unverified</strong> to see orders whose latest result could not be confirmed. Open an order to see its earlier attempts.</p>
+				<p><strong>Overview &gt; Logs</strong> helps troubleshoot VIES or plugin problems. Each entry contains a time, severity, and a short reason; it does not contain VAT IDs or customer IP addresses. The plugin keeps up to 100 entries for 30 days. Use <strong>Clear logs</strong> to remove them sooner.</p>',
+				'lessthanweb-vat-id-checker'
+			),
 			'privacy' => sprintf(
 				/* translators: 1: link to VIES information, 2: link to the VIES privacy notice. */
-				__( 'The VAT country prefix and number are sent to the European Commission VIES service for verification. When enabled, the name and address returned by VIES are shown temporarily during checkout and are not saved to customer or order records. The store saves the current customer VAT ID and verification result, plus order snapshots that can include billing country, authorization confirmation, and the customer IP address and country from WooCommerce local geolocation. WordPress personal-data export includes account data and order snapshots. Account erasure removes current customer VAT metadata; order snapshots remain with their orders and follow the store’s WooCommerce order-retention and erasure policy. Read the %1$s and its %2$s.', 'lessthanweb-vat-id-checker' ),
+				__( '<p>The VAT country prefix and number are sent to the European Commission VIES service for verification. The customer IP address is not sent to VIES. Read the %1$s and its %2$s.</p>
+				<p>If enabled, the name and address returned by VIES are shown temporarily during checkout and are not saved. The store saves the current customer VAT ID and verification result. Order history can also include the VAT ID, result, billing country, authorization confirmation, and the customer IP address and country from WooCommerce local geolocation.</p>
+				<p>WordPress personal-data exports include account data and order snapshots. Account erasure removes the customer account VAT data. Order snapshots remain with their orders and follow the store’s WooCommerce order-retention and erasure policy.</p>', 'lessthanweb-vat-id-checker' ),
 				'<a href="https://ec.europa.eu/taxation_customs/vies/" target="_blank" rel="noopener noreferrer">' . esc_html__( 'VIES information', 'lessthanweb-vat-id-checker' ) . '</a>',
 				'<a href="https://ec.europa.eu/taxation_customs/vies/#/disclaimer" target="_blank" rel="noopener noreferrer">' . esc_html__( 'privacy notice', 'lessthanweb-vat-id-checker' ) . '</a>'
 			),

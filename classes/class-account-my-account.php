@@ -243,7 +243,13 @@ class My_Account {
 			$date_format = (string) get_option( 'date_format', 'F j, Y' );
 			$time_format = (string) get_option( 'time_format', 'g:i a' );
 
-			echo ' <span class="lessthanweb-vat-id-checked-at">' . esc_html( sprintf( __( 'Checked %s', 'lessthanweb-vat-id-checker' ), wp_date( $date_format . ' ' . $time_format, $checked_at ) ) ) . '</span>';
+			echo ' <span class="lessthanweb-vat-id-checked-at">' . esc_html( 
+				sprintf(
+					/* translators: %s: date and time of verification. */
+					__( 'Checked %s', 'lessthanweb-vat-id-checker' ), 
+					wp_date( $date_format . ' ' . $time_format, $checked_at ) 
+				)
+			) . '</span>';
 		}
 
 		echo '</p>';
@@ -259,6 +265,7 @@ class My_Account {
 	private function get_country_options( array $field ): array {
 		// Keep account choices aligned with checkout and reject malformed extensions.
 		$options = isset( $field['options'] ) && is_array( $field['options'] ) ? $field['options'] : [];
+
 		$countries = [];
 
 		foreach ( $options as $country_code => $label ) {

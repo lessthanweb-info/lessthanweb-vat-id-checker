@@ -44,6 +44,11 @@ class Assets {
 			return;
 		}
 
+		// Keep order-specific styles out of the settings screen and other admin pages.
+		if ( $is_order_screen ) {
+			wp_enqueue_style( 'lessthanweb-vat-id-checker-order', \LESSTHANWEB_VAT_ID_CHECKER_URL . 'assets/admin/css/order.css', [], \LESSTHANWEB_VAT_ID_CHECKER_VERSION );
+		}
+
 		// Keep the plugin settings styles limited to the plugin's own page.
 		if ( $is_settings_screen ) {
 			wp_enqueue_style( 'lessthanweb-vat-id-checker-pico', \LESSTHANWEB_VAT_ID_CHECKER_URL . 'assets/admin/css/pico.conditional.yellow.min.css', [], \LESSTHANWEB_VAT_ID_CHECKER_VERSION );

@@ -70,6 +70,11 @@ html {
 	gap: 24px;
 	align-items: start;
 }
+.lessthanweb-vat-id-checker-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
 .lessthanweb-vat-id-checker-content > section {
 	margin-bottom: 0;
 }
@@ -102,6 +107,41 @@ html {
 	border-left-color: var( --lessthanweb-vat-id-checker-yellow-saffron );
 	background: var( --lessthanweb-vat-id-checker-yellow-cream );
 	font-weight: 600;
+}
+
+.lessthanweb-vat-id-checker-support-card {
+	padding: 14px;
+	border: 1px solid var( --lessthanweb-vat-id-checker-border );
+	border-left: 3px solid var( --lessthanweb-vat-id-checker-yellow-saffron );
+	border-radius: 4px;
+	background: var( --lessthanweb-vat-id-checker-white );
+}
+.lessthanweb-vat-id-checker-support-card h2 {
+	margin: 0 0 6px;
+	color: #1d2327;
+	font-size: 14px;
+	font-weight: 600;
+}
+.lessthanweb-vat-id-checker-support-card p {
+	margin: 0 0 10px;
+	color: #50575e;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.lessthanweb-vat-id-checker-support-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+}
+.lessthanweb-vat-id-checker-support-card a {
+	color: var( --lessthanweb-vat-id-checker-text );
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+}
+.lessthanweb-vat-id-checker-support-card a:hover,
+.lessthanweb-vat-id-checker-support-card a:focus {
+	text-decoration: underline;
 }
 
 .lessthanweb-vat-id-checker-content {

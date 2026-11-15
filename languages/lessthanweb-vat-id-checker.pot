@@ -1097,7 +1097,7 @@ msgid ""
 msgstr ""
 
 #: classes/class-core-fields.php:50
-msgid "Show VAT ID on WooCommerce PDF Invoices & Packing Slips"
+msgid "Show VAT ID on PDF Invoices & Packing Slips for WooCommerce"
 msgstr ""
 
 #: classes/class-core-fields.php:51
@@ -1105,11 +1105,11 @@ msgid "Adds the VAT ID to invoice documents when the WP Overnight plugin is acti
 msgstr ""
 
 #: classes/class-core-fields.php:56
-msgid "Show VAT ID on YITH PDF invoices"
+msgid "Show VAT ID on YITH WooCommerce PDF Invoice & Shipping List invoices"
 msgstr ""
 
 #: classes/class-core-fields.php:57
-msgid "Adds the VAT ID to invoice documents when YITH WooCommerce PDF Invoice is active."
+msgid "Adds the VAT ID to invoice documents when YITH WooCommerce PDF Invoice & Shipping List is active."
 msgstr ""
 
 #: classes/class-core-fields.php:62

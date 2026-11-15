@@ -88,46 +88,40 @@ class Blocks_Checkout {
 			];
 		}
 
-		woocommerce_register_additional_checkout_field(
-			[
-				'id' => self::COUNTRY_FIELD_ID,
-				'label' => $this->get_field_text( $vat_country, 'label', __( 'VAT country', 'lessthanweb-vat-id-checker' ) ),
-				'location' => $field_location,
-				'type' => 'select',
-				'options' => $country_options,
-				'placeholder' => __( 'Select a country', 'lessthanweb-vat-id-checker' ),
-				'required' => false,
-				'sanitize_callback' => [ $this, 'sanitize_country' ],
-				'validate_callback' => [ $this, 'validate_country' ],
-			]
-		);
+		woocommerce_register_additional_checkout_field( [
+			'id' => self::COUNTRY_FIELD_ID,
+			'label' => $this->get_field_text( $vat_country, 'label', __( 'VAT country', 'lessthanweb-vat-id-checker' ) ),
+			'location' => $field_location,
+			'type' => 'select',
+			'options' => $country_options,
+			'placeholder' => __( 'Select a country', 'lessthanweb-vat-id-checker' ),
+			'required' => false,
+			'sanitize_callback' => [ $this, 'sanitize_country' ],
+			'validate_callback' => [ $this, 'validate_country' ],
+		] );
 
-		woocommerce_register_additional_checkout_field(
-			[
-				'id' => self::NUMBER_FIELD_ID,
-				'label' => $this->get_field_text( $vat_number, 'label', __( 'VAT ID', 'lessthanweb-vat-id-checker' ) ),
-				'location' => $field_location,
-				'type' => 'text',
-				'attributes' => [
-					'autocomplete' => 'off',
-				],
-				'required' => false,
-				'sanitize_callback' => [ $this, 'sanitize_number' ],
-				'validate_callback' => [ $this, 'validate_number' ],
-			]
-		);
+		woocommerce_register_additional_checkout_field( [
+			'id' => self::NUMBER_FIELD_ID,
+			'label' => $this->get_field_text( $vat_number, 'label', __( 'VAT ID', 'lessthanweb-vat-id-checker' ) ),
+			'location' => $field_location,
+			'type' => 'text',
+			'attributes' => [
+				'autocomplete' => 'off',
+			],
+			'required' => false,
+			'sanitize_callback' => [ $this, 'sanitize_number' ],
+			'validate_callback' => [ $this, 'validate_number' ],
+		] );
 
-		woocommerce_register_additional_checkout_field(
-			[
-				'id' => self::MISMATCH_CONFIRMATION_FIELD_ID,
-				'label' => $this->get_field_text( $mismatch_confirmation, 'label', __( 'I confirm that I am authorized to use this VAT ID for this purchase.', 'lessthanweb-vat-id-checker' ) ),
-				'location' => 'order',
-				'type' => 'checkbox',
-				'required' => false,
-				'sanitize_callback' => [ $this, 'sanitize_mismatch_confirmation' ],
-				'validate_callback' => [ $this, 'validate_mismatch_confirmation' ],
-			]
-		);
+		woocommerce_register_additional_checkout_field( [
+			'id' => self::MISMATCH_CONFIRMATION_FIELD_ID,
+			'label' => $this->get_field_text( $mismatch_confirmation, 'label', __( 'I confirm that I am authorized to use this VAT ID for this purchase.', 'lessthanweb-vat-id-checker' ) ),
+			'location' => 'order',
+			'type' => 'checkbox',
+			'required' => false,
+			'sanitize_callback' => [ $this, 'sanitize_mismatch_confirmation' ],
+			'validate_callback' => [ $this, 'validate_mismatch_confirmation' ],
+		] );
 	}
 
 	/**
@@ -142,23 +136,19 @@ class Blocks_Checkout {
 			return;
 		}
 
-		woocommerce_store_api_register_update_callback(
-			[
-				'namespace' => self::STORE_API_NAMESPACE,
-				'callback' => [ $this, 'update_cart_verification' ],
-			]
-		);
+		woocommerce_store_api_register_update_callback( [
+			'namespace' => self::STORE_API_NAMESPACE,
+			'callback' => [ $this, 'update_cart_verification' ],
+		] );
 
 		// Return only the verification outcome and tax decision, never the VAT ID.
 		if ( function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {
-			woocommerce_store_api_register_endpoint_data(
-				[
-					'endpoint' => 'cart',
-					'namespace' => self::STORE_API_NAMESPACE,
-					'schema_callback' => [ $this, 'get_cart_verification_schema' ],
-					'data_callback' => [ $this, 'get_cart_verification_data' ],
-				]
-			);
+			woocommerce_store_api_register_endpoint_data( [
+				'endpoint' => 'cart',
+				'namespace' => self::STORE_API_NAMESPACE,
+				'schema_callback' => [ $this, 'get_cart_verification_schema' ],
+				'data_callback' => [ $this, 'get_cart_verification_data' ],
+			] );
 		}
 	}
 
@@ -283,6 +273,7 @@ class Blocks_Checkout {
 		}
 
 		$previous_exemption = (bool) $customer->get_is_vat_exempt();
+
 		$this->cart_customer_vat_exemption_states[ $state_index ] = [
 			'customer' => $customer,
 			'is_vat_exempt' => $previous_exemption,
@@ -424,6 +415,7 @@ class Blocks_Checkout {
 			}
 
 			$this->clear_session_state();
+
 			return null;
 		}
 
@@ -449,10 +441,12 @@ class Blocks_Checkout {
 
 			if ( ! $this->recalculate_and_mark_state( $state ) ) {
 				$this->logger->log( 'error', Log_Event::CHECKOUT_TAX_RECALCULATION_FAILED );
+
 				return new \WP_Error( 'lessthanweb_vat_id_checker_tax_recalculation_failed', __( 'The checkout taxes could not be recalculated. Please try again.', 'lessthanweb-vat-id-checker' ) );
 			}
 		} elseif ( empty( $state['totals_updated'] ) && ! $this->recalculate_and_mark_state( $state ) ) {
 			$this->logger->log( 'error', Log_Event::CHECKOUT_TAX_RECALCULATION_FAILED );
+
 			return new \WP_Error( 'lessthanweb_vat_id_checker_tax_recalculation_failed', __( 'The checkout taxes could not be recalculated. Please try again.', 'lessthanweb-vat-id-checker' ) );
 		} else {
 			$state = $this->get_session_state() ?? $state;
@@ -501,6 +495,7 @@ class Blocks_Checkout {
 
 		if ( $state_changed && ! $this->recalculate_and_mark_state( $state ) ) {
 			$this->logger->log( 'error', Log_Event::CHECKOUT_TAX_RECALCULATION_FAILED );
+
 			return new \WP_Error( 'lessthanweb_vat_id_checker_tax_recalculation_failed', __( 'The checkout taxes could not be recalculated. Please try again.', 'lessthanweb-vat-id-checker' ) );
 		}
 
@@ -573,7 +568,9 @@ class Blocks_Checkout {
 				'checked_at' => gmdate( 'Y-m-d\TH:i:s\Z' ),
 				'totals_updated' => false,
 			];
+
 			$this->set_session_state( $state );
+
 			return $state;
 		}
 
@@ -587,7 +584,9 @@ class Blocks_Checkout {
 				'checked_at' => gmdate( 'Y-m-d\TH:i:s\Z' ),
 				'totals_updated' => false,
 			];
+
 			$this->set_session_state( $state );
+
 			return $state;
 		}
 
@@ -605,7 +604,9 @@ class Blocks_Checkout {
 				'checked_at' => gmdate( 'Y-m-d\TH:i:s\Z' ),
 				'totals_updated' => false,
 			];
+
 			$this->set_session_state( $state );
+
 			return $state;
 		}
 
@@ -622,11 +623,14 @@ class Blocks_Checkout {
 				'checked_at' => gmdate( 'Y-m-d\TH:i:s\Z' ),
 				'totals_updated' => false,
 			];
+
 			$this->set_session_state( $state );
+
 			return $state;
 		}
 
 		$result = $this->vies_client->check_vat( $country, $number );
+
 		$state = [
 			'country' => $country,
 			'number' => $number,
@@ -657,9 +661,8 @@ class Blocks_Checkout {
 	private function create_result_from_state( array $state ): Verification_Result {
 		// Map only known enum values from the private WooCommerce session record.
 		$status = Verification_Status::from( (string) $state['status'] );
-		$reason = $status === Verification_Status::UNVERIFIED
-			? Verification_Reason::from( (string) $state['reason'] )
-			: null;
+
+		$reason = $status === Verification_Status::UNVERIFIED ? Verification_Reason::from( (string) $state['reason'] ) : null;
 
 		return new Verification_Result( $status, $reason, isset( $state['request_date'] ) && is_string( $state['request_date'] ) ? $state['request_date'] : null );
 	}
