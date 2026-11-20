@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: lessthanweb VAT ID Checker
- * Plugin URI: https://www.lessthanweb.com/vatid-plugin
+ * Plugin URI: https://www.lessthanweb.com/product/vat-id-checker/
  * Description: Verify customer VAT IDs at checkout and in My Account using the European Commission's VIES service.
  * Version: 1.0.1
  * Requires at least: 6.8
