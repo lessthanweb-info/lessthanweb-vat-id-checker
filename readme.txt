@@ -1,6 +1,6 @@
 === lessthanweb VAT ID Checker ===
 Contributors: lessthanweb
-Tags: vat, vat id, eu vat, vies, woocommerce
+Tags: vat, eu vat, vies, woocommerce, vat validation
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.3
@@ -49,8 +49,8 @@ Pro is a separate add-on and requires this free plugin to remain active.
 
 * WordPress 6.8 or later.
 * PHP 8.3 or later.
-* WooCommerce 8.9.0 or later.
-* Tested with WooCommerce 11.2.1.
+* WooCommerce 8.9 or later.
+* Tested with WooCommerce 11.2.
 
 == Installation ==
 
