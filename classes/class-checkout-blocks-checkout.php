@@ -680,18 +680,21 @@ class Blocks_Checkout {
 			return false;
 		}
 
+		// Use the verified VAT prefix for the shared domestic-tax rule.
+		$vat_country = isset( $state['country'] ) && is_string( $state['country'] ) ? $state['country'] : '';
+
 		if ( $this->is_country_mismatch( (string) ( $state['billing_country'] ?? '' ), (string) ( $state['country'] ?? '' ) ) && empty( $state['mismatch_acknowledged'] ) ) {
 			return false;
 		}
 
 		if ( ( $state['status'] ?? '' ) === Verification_Status::VALID->value ) {
-			return $this->tax_exemption_policy->allows_tax_removal_for_current_destination();
+			return $this->tax_exemption_policy->allows_tax_removal_for_current_destination( $vat_country );
 		}
 
 		return ( $state['status'] ?? '' ) === Verification_Status::UNVERIFIED->value
 			&& ! $this->is_outage_policy_blocked()
 			&& $this->is_unverified_tax_removal_enabled()
-			&& $this->tax_exemption_policy->allows_tax_removal_for_current_destination();
+			&& $this->tax_exemption_policy->allows_tax_removal_for_current_destination( $vat_country );
 	}
 
 	/**
@@ -934,6 +937,8 @@ class Blocks_Checkout {
 			return;
 		}
 
+		wp_enqueue_style( 'lessthanweb-vat-id-checker-block-checkout', LESSTHANWEB_VAT_ID_CHECKER_URL . 'assets/checkout/css/blocks-checkout.css', [], LESSTHANWEB_VAT_ID_CHECKER_VERSION );
+
 		wp_enqueue_script(
 			'lessthanweb-vat-id-checker-block-checkout',
 			LESSTHANWEB_VAT_ID_CHECKER_URL . 'assets/checkout/js/blocks-checkout.js',
@@ -942,26 +947,35 @@ class Blocks_Checkout {
 			true
 		);
 
+		$settings = get_option( LESSTHANWEB_VAT_ID_CHECKER_SETTINGS_OPTION, [] );
+		$detailed_messages = is_array( $settings ) && isset( $settings['checkout_message_detail'] ) && $settings['checkout_message_detail'] === 'detailed';
+
 		wp_localize_script(
 			'lessthanweb-vat-id-checker-block-checkout',
 			'lessthanwebVatIdCheckerCheckout',
 			[
 				'namespace' => self::STORE_API_NAMESPACE,
 				'companyDetailsEnabled' => $this->is_company_details_enabled(),
+				'detailedMessages' => $detailed_messages,
 				'strings' => [
 					'checking' => __( 'Checking the VAT ID and updating checkout totals...', 'lessthanweb-vat-id-checker' ),
 					'updating' => __( 'Updating checkout totals...', 'lessthanweb-vat-id-checker' ),
 					'updated' => __( 'Checkout totals were recalculated, but the VAT verification result is unavailable.', 'lessthanweb-vat-id-checker' ),
+					'updatedConcise' => __( 'VAT ID verification status is unavailable.', 'lessthanweb-vat-id-checker' ),
+					'verified' => __( 'VAT ID verified.', 'lessthanweb-vat-id-checker' ),
 					'verifiedNotExempt' => __( 'VAT ID verified, but the exemption conditions were not met. Check the billing country, VAT country, and mismatch confirmation.', 'lessthanweb-vat-id-checker' ),
 					'verifiedNoTax' => __( 'VAT ID verified; no tax remains in the current checkout totals.', 'lessthanweb-vat-id-checker' ),
 					'verifiedTaxRemains' => __( 'VAT ID verified, but tax remains in the checkout totals. The store tax calculation needs review.', 'lessthanweb-vat-id-checker' ),
 					'verifiedTaxUnknown' => __( 'VAT ID verified, but the current checkout tax total could not be confirmed.', 'lessthanweb-vat-id-checker' ),
 					'invalid' => __( 'VIES confirmed that this VAT ID is invalid; tax was not removed.', 'lessthanweb-vat-id-checker' ),
+					'invalidConcise' => __( 'VAT ID is invalid.', 'lessthanweb-vat-id-checker' ),
+					'unverifiedConcise' => __( 'VAT ID could not be verified. Please try again.', 'lessthanweb-vat-id-checker' ),
 					'unverifiedTaxed' => __( 'VIES could not verify this VAT ID; tax was not removed.', 'lessthanweb-vat-id-checker' ),
 					'unverifiedNoTax' => __( 'VIES could not verify this VAT ID; no tax remains under the store tax settings.', 'lessthanweb-vat-id-checker' ),
 					'unverifiedTaxRemains' => __( 'VIES could not verify this VAT ID; tax remains in the checkout totals.', 'lessthanweb-vat-id-checker' ),
 					'unverifiedTaxUnknown' => __( 'VIES could not verify this VAT ID, and the current checkout tax total could not be confirmed.', 'lessthanweb-vat-id-checker' ),
 					'invalidInput' => __( 'The VAT ID could not be checked. Check the VAT country and number format.', 'lessthanweb-vat-id-checker' ),
+					'invalidInputConcise' => __( 'Check the VAT country and VAT ID.', 'lessthanweb-vat-id-checker' ),
 					'updateFailed' => __( 'Checkout totals could not be refreshed. Please try again before placing your order.', 'lessthanweb-vat-id-checker' ),
 				],
 			]

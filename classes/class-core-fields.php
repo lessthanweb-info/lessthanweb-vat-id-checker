@@ -33,11 +33,21 @@ class Fields {
 				'vat_checkout_location' => [
 					'type' => 'select',
 					'label' => __( 'VAT ID checkout section', 'lessthanweb-vat-id-checker' ),
-					'description' => __( 'Classic Checkout can place the fields in billing or order details. Checkout Block address fields appear in both billing and shipping sections.', 'lessthanweb-vat-id-checker' ),
+					'description' => __( 'Choose where the VAT country and VAT ID fields appear. In Classic Checkout, they can be placed in the billing address or order details section. In Checkout Block, they can be placed in the address fields or order details section.', 'lessthanweb-vat-id-checker' ),
 					'default' => 'order',
 					'options' => [
 						'order' => __( 'Order details', 'lessthanweb-vat-id-checker' ),
 						'billing' => __( 'Billing address', 'lessthanweb-vat-id-checker' ),
+					],
+				],
+				'checkout_message_detail' => [
+					'type' => 'select',
+					'label' => __( 'VAT ID checkout messages', 'lessthanweb-vat-id-checker' ),
+					'description' => __( 'Choose whether customers see concise VAT ID results or detailed information about verification and checkout tax totals.', 'lessthanweb-vat-id-checker' ),
+					'default' => 'concise',
+					'options' => [
+						'concise' => __( 'Concise', 'lessthanweb-vat-id-checker' ),
+						'detailed' => __( 'Detailed', 'lessthanweb-vat-id-checker' ),
 					],
 				],
 				'show_company_details' => [
@@ -51,7 +61,7 @@ class Fields {
 					'section' => 'vies',
 					'type' => 'toggle',
 					'label' => __( 'Keep tax for domestic VAT IDs', 'lessthanweb-vat-id-checker' ),
-					'description' => __( 'Enabled by default. Keep normal taxes when the customer taxable country matches the store country, even when the VAT ID is valid.', 'lessthanweb-vat-id-checker' ),
+					'description' => __( 'Enabled by default. Keep normal taxes when the selected VAT country matches the store country, even when the VAT ID is valid.', 'lessthanweb-vat-id-checker' ),
 					'default' => true,
 				],
 				'tax_exemption_keep_tax_countries' => [

@@ -23,9 +23,11 @@ use lessthanweb\Vat_ID_Checker\Core\Verification_Status;
 use lessthanweb\Vat_ID_Checker\Core\Vies_Client;
 
 /**
- * Validates checkout VAT IDs and scopes tax removal to the current request.
+ * Validates Classic Checkout VAT IDs and scopes tax removal to verified cart state.
  */
 class Classic_Checkout {
+	private const VERIFICATION_SESSION_KEY = 'lessthanweb_vat_id_checker_classic_verification';
+
 	private ?Verification_Result $verification_result = null;
 	private string $verification_country = '';
 	private string $verification_number = '';
@@ -34,6 +36,7 @@ class Classic_Checkout {
 	private bool $mismatch_acknowledged = false;
 	private array $cart_customer_vat_exemption_states = [];
 	private ?array $company_details = null;
+	private string $vat_field_status = '';
 	private bool $company_details_lookup_requested = false;
 
 	/**
@@ -62,6 +65,7 @@ class Classic_Checkout {
 		add_action( 'woocommerce_after_checkout_validation', [ $this, 'validate_checkout' ], 10, 2 );
 		add_action( 'woocommerce_checkout_order_created', [ $this, 'save_order_verification' ] );
 		add_action( 'woocommerce_checkout_update_order_review', [ $this, 'update_company_details' ] );
+		add_action( 'woocommerce_cart_emptied', [ $this, 'clear_classic_verification_state' ] );
 		add_filter( 'woocommerce_update_order_review_fragments', [ $this, 'add_company_details_fragment' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_mismatch_script' ] );
 	}
@@ -129,39 +133,108 @@ class Classic_Checkout {
 	 */
 	public function update_company_details( string $post_data ): void {
 		$this->company_details = null;
+		$this->vat_field_status = '';
 		$this->company_details_lookup_requested = false;
-
-		// Avoid a VIES request unless the optional lookup is enabled and requested by checkout.
-		if ( ! $this->is_company_details_enabled() ) {
-			return;
-		}
+		$this->remove_tax_for_this_order = false;
 
 		parse_str( $post_data, $data );
 
-		if ( empty( $data['lessthanweb_vat_company_lookup'] ) ) {
+		$lookup_requested = ! empty( $data['lessthanweb_vat_company_lookup'] );
+		$country = isset( $data['lessthanweb_vat_country'] ) && is_scalar( $data['lessthanweb_vat_country'] ) ? strtoupper( trim( (string) $data['lessthanweb_vat_country'] ) ) : '';
+		$number = isset( $data['lessthanweb_vat_number'] ) && is_scalar( $data['lessthanweb_vat_number'] ) ? strtoupper( trim( (string) $data['lessthanweb_vat_number'] ) ) : '';
+		$billing_country = isset( $data['billing_country'] ) && is_scalar( $data['billing_country'] ) ? strtoupper( trim( (string) $data['billing_country'] ) ) : '';
+		$confirmation_checked = isset( $data['lessthanweb_vat_id_mismatch_confirmed'] ) && is_scalar( $data['lessthanweb_vat_id_mismatch_confirmed'] )
+			? in_array( strtolower( (string) $data['lessthanweb_vat_id_mismatch_confirmed'] ), [ '1', 'yes', 'true', 'on' ], true )
+			: false;
+
+		if ( $lookup_requested ) {
+			$this->company_details_lookup_requested = true;
+		}
+
+		if ( $number === '' ) {
+			$this->clear_classic_verification_state();
 			return;
 		}
 
-		$this->company_details_lookup_requested = true;
-		$country = isset( $data['lessthanweb_vat_country'] ) && is_scalar( $data['lessthanweb_vat_country'] ) ? strtoupper( trim( (string) $data['lessthanweb_vat_country'] ) ) : '';
-		$number = isset( $data['lessthanweb_vat_number'] ) && is_scalar( $data['lessthanweb_vat_number'] ) ? strtoupper( trim( (string) $data['lessthanweb_vat_number'] ) ) : '';
+		if ( ! $lookup_requested ) {
+			$state = $this->get_classic_verification_state();
+
+			if ( is_array( $state ) && hash_equals( $state['vat_id_hash'], $this->get_classic_verification_hash( $country, $number ) ) ) {
+				$status = Verification_Status::tryFrom( $state['status'] );
+
+				if ( $status instanceof Verification_Status ) {
+					$this->remove_tax_for_this_order = $this->should_remove_tax_for_status( $status, $billing_country, $country, $confirmation_checked )
+						&& $this->tax_exemption_policy->allows_tax_removal_for_current_destination( $country );
+				}
+			} else {
+				$this->clear_classic_verification_state();
+			}
+
+			return;
+		}
+
 		$country_options = $this->get_country_options( $this->fields->get_fields()['checkout']['vat_country'] ?? [] );
 
-		// Reject empty and malformed inputs before the remote request.
-		if ( ! array_key_exists( $country, $country_options ) || preg_match( '/\A[A-Z0-9+*.]{2,12}\z/', $number ) !== 1 ) {
+		// Return the same field guidance during live checks as on checkout submission.
+		if ( ! array_key_exists( $country, $country_options ) ) {
+			$this->clear_classic_verification_state();
+
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$this->vat_field_status = __( 'Select a supported VAT country for this VAT ID.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$this->vat_field_status = __( 'Check the VAT country and VAT ID.', 'lessthanweb-vat-id-checker' );
+			}
+
+			return;
+		}
+
+		if ( preg_match( '/\A[A-Z0-9+*.]{2,12}\z/', $number ) !== 1 ) {
+			$this->clear_classic_verification_state();
+
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$this->vat_field_status = __( 'Enter a VAT ID using 2 to 12 letters, numbers, or the supported VAT symbols, without spaces.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$this->vat_field_status = __( 'Check the VAT country and VAT ID.', 'lessthanweb-vat-id-checker' );
+			}
+
 			return;
 		}
 
 		$result = $this->vies_client->check_vat( $country, $number );
+		$this->set_classic_verification_state( $country, $number, $result->status );
+		$this->remove_tax_for_this_order = $this->should_remove_tax_for_status( $result->status, $billing_country, $country, $confirmation_checked )
+			&& $this->tax_exemption_policy->allows_tax_removal_for_current_destination( $country );
 
-		if ( $result->status !== Verification_Status::VALID ) {
+		if ( $result->status === Verification_Status::VALID ) {
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$this->vat_field_status = __( 'VIES confirmed that this VAT ID is valid.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$this->vat_field_status = __( 'VAT ID verified.', 'lessthanweb-vat-id-checker' );
+			}
+
+			if ( $this->is_company_details_enabled() ) {
+				$this->company_details = [
+					'name' => $result->company_name,
+					'address' => $result->company_address,
+				];
+			}
+
 			return;
 		}
 
-		$this->company_details = [
-			'name' => $result->company_name,
-			'address' => $result->company_address,
-		];
+		if ( $this->is_detailed_checkout_messages_enabled() ) {
+			if ( $result->status === Verification_Status::INVALID ) {
+				$this->vat_field_status = __( 'VIES confirmed that this VAT ID is invalid. Correct it or remove it to continue checkout.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$this->vat_field_status = __( 'VIES could not verify this VAT ID. This does not mean it is invalid. Please try again later or remove it to continue checkout.', 'lessthanweb-vat-id-checker' );
+			}
+		} else {
+			if ( $result->status === Verification_Status::INVALID ) {
+				$this->vat_field_status = __( 'VAT ID is invalid.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$this->vat_field_status = __( 'VAT ID could not be verified. Please try again.', 'lessthanweb-vat-id-checker' );
+			}
+		}
 	}
 
 	/**
@@ -178,9 +251,15 @@ class Classic_Checkout {
 		}
 
 		$details = $this->company_details;
-		$markup = '<div id="lessthanweb-vat-id-company-details" class="lessthanweb-vat-id-company-details" role="status" aria-live="polite">';
+		$markup = '<div id="lessthanweb-vat-id-status" class="lessthanweb-vat-id-checkout-status" role="status" aria-live="polite">';
+
+		if ( $this->vat_field_status !== '' ) {
+			$markup .= '<span>' . esc_html( $this->vat_field_status ) . '</span>';
+		}
 
 		if ( is_array( $details ) ) {
+			$markup .= $this->vat_field_status !== '' ? '<br>' : '';
+
 			if ( is_string( $details['name'] ?? null ) && $details['name'] !== '' ) {
 				$markup .= '<span>' . esc_html( $details['name'] ) . '</span>';
 			}
@@ -191,7 +270,7 @@ class Classic_Checkout {
 			}
 		}
 
-		$fragments['#lessthanweb-vat-id-company-details'] = $markup . '</div>';
+		$fragments['#lessthanweb-vat-id-status'] = $markup . '</div>';
 
 		return $fragments;
 	}
@@ -216,6 +295,8 @@ class Classic_Checkout {
 		$submitted_number = isset( $data['lessthanweb_vat_number'] ) && is_scalar( $data['lessthanweb_vat_number'] ) ? trim( (string) $data['lessthanweb_vat_number'] ) : '';
 
 		if ( $submitted_number === '' ) {
+			$this->clear_classic_verification_state();
+
 			return;
 		}
 
@@ -225,13 +306,29 @@ class Classic_Checkout {
 
 		// Reject unsupported prefixes and malformed values before making a remote request.
 		if ( ! array_key_exists( $submitted_country, $country_options ) ) {
-			$this->add_checkout_error( $errors, 'lessthanweb_vat_country', __( 'Select a supported VAT country for this VAT ID.', 'lessthanweb-vat-id-checker' ) );
+			$this->clear_classic_verification_state();
+
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$message = __( 'Select a supported VAT country for this VAT ID.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$message = __( 'Check the VAT country and VAT ID.', 'lessthanweb-vat-id-checker' );
+			}
+
+			$this->add_checkout_error( $errors, 'lessthanweb_vat_country', $message );
 			
 			return;
 		}
 
 		if ( preg_match( '/\A[A-Z0-9+*.]{2,12}\z/', $normalized_number ) !== 1 ) {
-			$this->add_checkout_error( $errors, 'lessthanweb_vat_number', __( 'Enter a VAT ID using 2 to 12 letters, numbers, or the supported VAT symbols, without spaces.', 'lessthanweb-vat-id-checker' ) );
+			$this->clear_classic_verification_state();
+
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$message = __( 'Enter a VAT ID using 2 to 12 letters, numbers, or the supported VAT symbols, without spaces.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$message = __( 'Check the VAT country and VAT ID.', 'lessthanweb-vat-id-checker' );
+			}
+
+			$this->add_checkout_error( $errors, 'lessthanweb_vat_number', $message );
 			
 			return;
 		}
@@ -245,15 +342,28 @@ class Classic_Checkout {
 
 		$this->mismatch_acknowledged = $country_mismatch && $confirmation_checked;
 		$result = $this->vies_client->check_vat( $submitted_country, $normalized_number );
+		$this->set_classic_verification_state( $submitted_country, $normalized_number, $result->status );
 
 		if ( $result->status === Verification_Status::INVALID ) {
-			$this->add_checkout_error( $errors, 'lessthanweb_vat_number', __( 'VIES confirmed that this VAT ID is invalid. Correct it or remove it to continue checkout.', 'lessthanweb-vat-id-checker' ) );
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$message = __( 'VIES confirmed that this VAT ID is invalid. Correct it or remove it to continue checkout.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$message = __( 'VAT ID is invalid.', 'lessthanweb-vat-id-checker' );
+			}
+
+			$this->add_checkout_error( $errors, 'lessthanweb_vat_number', $message );
 			
 			return;
 		}
 
 		if ( $result->status === Verification_Status::UNVERIFIED && $this->is_outage_policy_blocked() ) {
-			$this->add_checkout_error( $errors, 'lessthanweb_vat_number', __( 'VIES could not verify this VAT ID. This does not mean it is invalid. Please try again later or remove it to continue checkout.', 'lessthanweb-vat-id-checker' ) );
+			if ( $this->is_detailed_checkout_messages_enabled() ) {
+				$message = __( 'VIES could not verify this VAT ID. This does not mean it is invalid. Please try again later or remove it to continue checkout.', 'lessthanweb-vat-id-checker' );
+			} else {
+				$message = __( 'VAT ID could not be verified. Please try again.', 'lessthanweb-vat-id-checker' );
+			}
+
+			$this->add_checkout_error( $errors, 'lessthanweb_vat_number', $message );
 			
 			return;
 		}
@@ -262,10 +372,9 @@ class Classic_Checkout {
 		$this->verification_country = $submitted_country;
 		$this->verification_number = $normalized_number;
 		
-		// Keep domestic orders taxable even when the submitted VAT ID is valid or the outage option allows removal.
-		$this->remove_tax_for_this_order = ( $result->status === Verification_Status::VALID || ( $result->status === Verification_Status::UNVERIFIED && $this->is_unverified_tax_removal_enabled() ) )
-			&& ( ! $country_mismatch || $confirmation_checked )
-			&& $this->tax_exemption_policy->allows_tax_removal_for_current_destination();
+		// Apply domestic tax retention using the selected VAT country rather than the customer tax destination.
+		$this->remove_tax_for_this_order = $this->should_remove_tax_for_status( $result->status, $this->billing_country, $submitted_country, $confirmation_checked )
+			&& $this->tax_exemption_policy->allows_tax_removal_for_current_destination( $submitted_country );
 
 		// Recalculate the order totals before checkout creates the order.
 		if ( $this->remove_tax_for_this_order && ! $this->recalculate_cart_totals() ) {
@@ -308,7 +417,7 @@ class Classic_Checkout {
 			'is_vat_exempt' => $previous_exemption,
 		];
 
-		// Apply only the valid, request-scoped exemption established during checkout validation.
+		// Apply only a verified result that remains eligible for the current tax destination.
 		if ( $this->remove_tax_for_this_order ) {
 			$customer->set_is_vat_exempt( true );
 		}
@@ -345,6 +454,8 @@ class Classic_Checkout {
 	 * @since	1.0.0
 	 */
 	public function save_order_verification( \WC_Order $order ): void {
+		$this->clear_classic_verification_state();
+
 		// Save only IDs that passed checkout validation and were allowed to proceed.
 		if ( $this->verification_result === null ) {
 			return;
@@ -392,6 +503,9 @@ class Classic_Checkout {
 			return;
 		}
 
+		// Match the VAT country selector's spacing and height to the paired text input.
+		wp_enqueue_style( 'lessthanweb-vat-id-checker-classic-checkout', LESSTHANWEB_VAT_ID_CHECKER_URL . 'assets/checkout/css/classic-checkout.css', [], LESSTHANWEB_VAT_ID_CHECKER_VERSION );
+
 		wp_enqueue_script(
 			'lessthanweb-vat-id-checker-classic-mismatch',
 			LESSTHANWEB_VAT_ID_CHECKER_URL . 'assets/checkout/js/classic-mismatch.js',
@@ -404,8 +518,7 @@ class Classic_Checkout {
 			'lessthanweb-vat-id-checker-classic-mismatch',
 			'lessthanwebVatIdCheckerClassic',
 			[
-				'companyDetailsEnabled' => $this->is_company_details_enabled(),
-				'checking' => __( 'Checking VAT ID details...', 'lessthanweb-vat-id-checker' ),
+				'checking' => __( 'Checking VAT ID...', 'lessthanweb-vat-id-checker' ),
 			]
 		);
 	}
@@ -421,6 +534,123 @@ class Classic_Checkout {
 		$settings = get_option( LESSTHANWEB_VAT_ID_CHECKER_SETTINGS_OPTION, [] );
 
 		return is_array( $settings ) && ! empty( $settings['show_company_details'] );
+	}
+
+	/**
+	 * Check whether the store has enabled detailed checkout status messages.
+	 *
+	 * @return	bool	Whether detailed checkout messages are enabled.
+	 * @since	1.0.0
+	 */
+	private function is_detailed_checkout_messages_enabled(): bool {
+		// Treat missing or unsupported values as concise to preserve the new default.
+		$settings = get_option( LESSTHANWEB_VAT_ID_CHECKER_SETTINGS_OPTION, [] );
+
+		return is_array( $settings ) && isset( $settings['checkout_message_detail'] ) && $settings['checkout_message_detail'] === 'detailed';
+	}
+
+	/**
+	 * Store the current Classic Checkout verification without retaining the VAT ID.
+	 *
+	 * @param	string	$country	VIES country prefix.
+	 * @param	string	$number	Normalized VAT ID.
+	 * @param	Verification_Status	$status	VIES status.
+	 * @return	void
+	 * @since	1.0.0
+	 */
+	private function set_classic_verification_state( string $country, string $number, Verification_Status $status ): void {
+		$session = $this->get_classic_checkout_session();
+
+		if ( $session !== null ) {
+			$session->set(
+				self::VERIFICATION_SESSION_KEY,
+				[
+					'vat_id_hash' => $this->get_classic_verification_hash( $country, $number ),
+					'status' => $status->value,
+				]
+			);
+		}
+	}
+
+	/**
+	 * Return the cached Classic Checkout verification for the current WooCommerce session.
+	 *
+	 * @return	array|null	Verified VAT ID hash and status, if available.
+	 * @since	1.0.0
+	 */
+	private function get_classic_verification_state(): ?array {
+		$session = $this->get_classic_checkout_session();
+
+		if ( $session === null ) {
+			return null;
+		}
+
+		$state = $session->get( self::VERIFICATION_SESSION_KEY );
+
+		if ( ! is_array( $state ) || ! isset( $state['vat_id_hash'], $state['status'] ) || ! is_string( $state['vat_id_hash'] ) || $state['vat_id_hash'] === '' || ! is_string( $state['status'] ) || Verification_Status::tryFrom( $state['status'] ) === null ) {
+			return null;
+		}
+
+		return $state;
+	}
+
+	/**
+	 * Remove the cached Classic Checkout verification.
+	 *
+	 * @return	void
+	 * @since	1.0.0
+	 */
+	public function clear_classic_verification_state(): void {
+		$session = $this->get_classic_checkout_session();
+
+		if ( $session !== null ) {
+			$session->set( self::VERIFICATION_SESSION_KEY, null );
+		}
+	}
+
+	/**
+	 * Return the WooCommerce session when it supports the required accessors.
+	 *
+	 * @return	object|null	WooCommerce session or null when unavailable.
+	 * @since	1.0.0
+	 */
+	private function get_classic_checkout_session(): ?object {
+		$woocommerce = function_exists( 'WC' ) ? WC() : null;
+
+		if ( ! is_object( $woocommerce ) || ! isset( $woocommerce->session ) || ! is_object( $woocommerce->session ) || ! is_callable( [ $woocommerce->session, 'get' ] ) || ! is_callable( [ $woocommerce->session, 'set' ] ) ) {
+			return null;
+		}
+
+		return $woocommerce->session;
+	}
+
+	/**
+	 * Hash the country and VAT ID so checkout refreshes can match verification state safely.
+	 *
+	 * @param	string	$country	VIES country prefix.
+	 * @param	string	$number	VAT ID.
+	 * @return	string	Keyed hash of the normalized VAT ID input.
+	 * @since	1.0.0
+	 */
+	private function get_classic_verification_hash( string $country, string $number ): string {
+		return wp_hash( strtoupper( trim( $country ) ) . "\0" . strtoupper( trim( $number ) ), 'auth' );
+	}
+
+	/**
+	 * Determine whether a result and mismatch confirmation allow tax removal.
+	 *
+	 * @param	Verification_Status	$status	VIES result status.
+	 * @param	string	$billing_country	Checkout billing country.
+	 * @param	string	$vat_country	VAT country prefix.
+	 * @param	bool	$confirmation_checked	Whether the mismatch control is checked.
+	 * @return	bool	Whether the verification qualifies for tax removal.
+	 * @since	1.0.0
+	 */
+	private function should_remove_tax_for_status( Verification_Status $status, string $billing_country, string $vat_country, bool $confirmation_checked ): bool {
+		$country_mismatch = $this->is_country_mismatch( $billing_country, $vat_country );
+		$result_allows_removal = $status === Verification_Status::VALID || ( $status === Verification_Status::UNVERIFIED && ! $this->is_outage_policy_blocked() && $this->is_unverified_tax_removal_enabled() );
+
+		return $result_allows_removal && ( ! $country_mismatch || $confirmation_checked );
 	}
 
 	/**

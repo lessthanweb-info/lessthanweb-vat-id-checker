@@ -206,7 +206,7 @@ class Components {
 				$saved_settings = is_array( $saved_settings ) ? $saved_settings : [];
 
 				$section_note = match ( $subtab_key ) {
-					'general' => __( 'These settings control VAT ID checkout field placement and zero-tax display.', 'lessthanweb-vat-id-checker' ),
+					'general' => __( 'These settings control VAT ID checkout field placement, customer-facing messages, and zero-tax display.', 'lessthanweb-vat-id-checker' ),
 					'vies' => __( 'These settings control company details and checkout behavior when VIES is unavailable.', 'lessthanweb-vat-id-checker' ),
 					'invoices' => __( 'Enable optional invoice integrations and choose the VAT ID label shown on supported invoices.', 'lessthanweb-vat-id-checker' ),
 					default => '',
@@ -686,7 +686,7 @@ class Components {
 			'setup' => __(
 				'<p>Open <strong>WooCommerce &gt; Vat ID &gt; Settings</strong> to configure the plugin. Save your changes at the bottom of each settings section.</p>
 				<h3>General and VIES settings</h3>
-				<p>Under <strong>General</strong>, choose whether Classic Checkout shows the VAT fields in Order details or the Billing address. The Checkout Block places address fields in its billing and shipping sections. You can also choose whether to show a zero-value Tax/VAT line when no tax is charged.</p>
+				<p>Under <strong>General</strong>, choose whether Classic Checkout shows the VAT fields in Order details or the Billing address, and whether customers see concise or detailed VAT ID checkout messages. The Checkout Block places address fields in its billing and shipping sections. You can also choose whether to show a zero-value Tax/VAT line when no tax is charged.</p>
 				<p>Under <strong>VIES</strong>, you can choose whether to show a company name and address returned by VIES after a successful check. These details appear only during checkout and are not saved.</p>
 				<h3>Invoice settings</h3>
 				<p>Under <strong>Invoices</strong>, enable the WP Overnight or YITH invoice integration if that plugin is installed. Each integration is off by default. You can change the label printed next to the saved VAT ID. The VAT ID appears on invoices, not packing slips.</p>

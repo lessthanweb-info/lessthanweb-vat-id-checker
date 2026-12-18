@@ -27,7 +27,7 @@
 	};
 
 	const updateCompanyDetails = function () {
-		if ( ! window.lessthanwebVatIdCheckerClassic || ! window.lessthanwebVatIdCheckerClassic.companyDetailsEnabled ) {
+		if ( ! window.lessthanwebVatIdCheckerClassic ) {
 			return;
 		}
 
@@ -39,10 +39,10 @@
 			return;
 		}
 
-		let details = $( '#lessthanweb-vat-id-company-details' );
+		let details = $( '#lessthanweb-vat-id-status' );
 
 		if ( ! details.length ) {
-			details = $( '<div id="lessthanweb-vat-id-company-details" class="lessthanweb-vat-id-company-details" role="status" aria-live="polite"></div>' );
+			details = $( '<div id="lessthanweb-vat-id-status" class="lessthanweb-vat-id-checkout-status" role="status" aria-live="polite"></div>' );
 			numberField.closest( '.form-row' ).after( details );
 		}
 
@@ -53,19 +53,20 @@
 			fieldForm.append( lookupField );
 		}
 
+		const number = String( numberField.val() || '' ).trim();
 		const valuesKey = countryField.val() + '\u0000' + numberField.val();
 
 		if ( valuesKey === completedValuesKey || valuesKey === queuedValuesKey ) {
 			return;
 		}
 
-		if ( ! numberField.val().trim() && ! details.text() ) {
+		if ( ! number && ! details.text() ) {
 			completedValuesKey = valuesKey;
 			return;
 		}
 
 		queuedValuesKey = valuesKey;
-		details.text( numberField.val().trim() ? window.lessthanwebVatIdCheckerClassic.checking : '' );
+		details.text( number ? window.lessthanwebVatIdCheckerClassic.checking : '' );
 		window.clearTimeout( companyDetailsTimer );
 		companyDetailsTimer = window.setTimeout( function () {
 			requestedValuesKey = countryField.val() + '\u0000' + numberField.val();

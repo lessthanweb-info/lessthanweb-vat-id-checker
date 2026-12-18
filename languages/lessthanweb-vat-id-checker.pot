@@ -965,7 +965,7 @@ msgid "VAT ID checkout section"
 msgstr ""
 
 #: classes/class-core-fields.php:35
-msgid "Classic Checkout can place the fields in billing or order details. Checkout Block address fields appear in both billing and shipping sections."
+msgid "Choose where the VAT country and VAT ID fields appear. In Classic Checkout, they can be placed in the billing address or order details section. In Checkout Block, they can be placed in the address fields or order details section."
 msgstr ""
 
 #: classes/class-core-fields.php:38
@@ -1120,8 +1120,12 @@ msgstr ""
 msgid "The label shown next to the VAT ID on supported invoice documents."
 msgstr ""
 
-#: classes/class-checkout-classic-checkout.php:393
-msgid "Checking VAT ID details..."
+#: classes/class-checkout-classic-checkout.php:426
+msgid "Checking VAT ID..."
+msgstr ""
+
+#: classes/class-checkout-classic-checkout.php:162
+msgid "VIES confirmed that this VAT ID is valid."
 msgstr ""
 
 #: classes/class-checkout-blocks-checkout.php:184
@@ -1202,4 +1206,48 @@ msgstr ""
 
 #: classes/class-core-logger.php
 msgid "The Pro update service could not provide valid update information."
+msgstr ""
+
+#: classes/class-core-fields.php
+msgid "VAT ID checkout messages"
+msgstr ""
+
+#: classes/class-core-fields.php
+msgid "Choose whether customers see concise VAT ID results or detailed information about verification and checkout tax totals."
+msgstr ""
+
+#: classes/class-core-fields.php
+msgid "Concise"
+msgstr ""
+
+#: classes/class-core-fields.php
+msgid "Detailed"
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "These settings control VAT ID checkout field placement, customer-facing messages, and zero-tax display."
+msgstr ""
+
+#: classes/class-admin-ui-components.php
+msgid "<p>Under <strong>General</strong>, choose whether Classic Checkout shows the VAT fields in Order details or the Billing address, and whether customers see concise or detailed VAT ID checkout messages. The Checkout Block places address fields in its billing and shipping sections. You can also choose whether to show a zero-value Tax/VAT line when no tax is charged.</p>"
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php
+msgid "VAT ID verification status is unavailable."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php classes/class-checkout-classic-checkout.php
+msgid "VAT ID verified."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php classes/class-checkout-classic-checkout.php
+msgid "VAT ID is invalid."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php classes/class-checkout-classic-checkout.php
+msgid "VAT ID could not be verified. Please try again."
+msgstr ""
+
+#: classes/class-checkout-blocks-checkout.php classes/class-checkout-classic-checkout.php
+msgid "Check the VAT country and VAT ID."
 msgstr ""

@@ -1,0 +1,19 @@
+.wc-block-components-text-input:has(> .lessthanweb-vat-id-checker-checkout-status),
+.wc-block-components-text-input:has(> .lessthanweb-vat-id-checker-company-details) {
+	height: auto;
+	min-height: 0;
+	overflow: visible;
+}
+.wc-block-components-text-input > .lessthanweb-vat-id-checker-checkout-status,
+.wc-block-components-text-input > .lessthanweb-vat-id-checker-company-details {
+	box-sizing: border-box;
+	display: block;
+	position: static;
+	width: 100%;
+	max-width: 100%;
+	height: auto;
+	margin: 8px 0 0;
+	line-height: 1.5;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}

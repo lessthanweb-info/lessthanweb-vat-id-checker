@@ -34,19 +34,22 @@ class Tax_Exemption_Policy {
 	}
 
 	/**
-	 * Return whether VAT may be removed for the current customer tax destination.
+	 * Return whether VAT may be removed for the current checkout.
 	 *
-	 * @return	bool	Whether the known tax destination is outside the store country.
+	 * @param	string|null	$vat_country	Selected VAT country, when supplied by a checkout integration.
+	 * @return	bool	Whether the current checkout may remove tax.
 	 * @since	1.0.0
 	 */
-	public function allows_tax_removal_for_current_destination(): bool {
+	public function allows_tax_removal_for_current_destination( ?string $vat_country = null ): bool {
 		// Respect an explicit merchant opt-out while protecting new installs by default.
 		$settings = get_option( LESSTHANWEB_VAT_ID_CHECKER_SETTINGS_OPTION, [] );
 
 		$keep_domestic_tax = ! is_array( $settings ) || ! array_key_exists( self::KEEP_DOMESTIC_TAX_SETTING, $settings ) || $settings[ self::KEEP_DOMESTIC_TAX_SETTING ] !== false;
 
-		// Resolve the WooCommerce tax destination before applying either country rule.
-		if ( ! function_exists( 'wc_get_base_location' ) || ! function_exists( 'wc_get_customer_taxable_address' ) ) {
+		// A selected VAT country can replace the customer destination for the domestic safeguard.
+		$has_customer_taxable_address = function_exists( 'wc_get_customer_taxable_address' );
+
+		if ( ! function_exists( 'wc_get_base_location' ) || ( $vat_country === null && ! $has_customer_taxable_address ) ) {
 			if ( $keep_domestic_tax ) {
 				$this->log_destination_error();
 
@@ -57,12 +60,12 @@ class Tax_Exemption_Policy {
 		}
 
 		$base_location = wc_get_base_location();
-		$taxable_address = wc_get_customer_taxable_address();
+		$taxable_address = $has_customer_taxable_address ? wc_get_customer_taxable_address() : [];
 		$store_country = is_array( $base_location ) && isset( $base_location['country'] ) && is_string( $base_location['country'] ) ? strtoupper( trim( $base_location['country'] ) ) : '';
 		$customer_country = is_array( $taxable_address ) && isset( $taxable_address[0] ) && is_string( $taxable_address[0] ) ? strtoupper( trim( $taxable_address[0] ) ) : '';
 
-		// Keep tax when either country is missing or malformed rather than assuming a cross-border sale.
-		if ( preg_match( '/\A[A-Z]{2}\z/', $store_country ) !== 1 || preg_match( '/\A[A-Z]{2}\z/', $customer_country ) !== 1 ) {
+		// A selected VAT country can determine domestic status even before WooCommerce has a taxable country.
+		if ( preg_match( '/\A[A-Z]{2}\z/', $store_country ) !== 1 || ( $vat_country === null && preg_match( '/\A[A-Z]{2}\z/', $customer_country ) !== 1 ) ) {
 			if ( $keep_domestic_tax ) {
 				$this->log_destination_error();
 
@@ -72,15 +75,36 @@ class Tax_Exemption_Policy {
 			return true;
 		}
 
-		// Keep the Free safeguard authoritative when the destination is domestic.
-		if ( $keep_domestic_tax && $store_country === $customer_country ) {
-			$this->destination_error_logged = false;
+		// Checkout integrations key the domestic safeguard to the selected VAT country when available.
+		if ( $keep_domestic_tax ) {
+			$domestic_country = $vat_country === null ? $customer_country : strtoupper( trim( $vat_country ) );
 
-			return false;
+			if ( preg_match( '/\A[A-Z]{2}\z/', $domestic_country ) !== 1 ) {
+				$this->log_destination_error();
+
+				return false;
+			}
+
+			// VIES uses EL while WooCommerce stores Greece as GR.
+			if ( $domestic_country === 'EL' ) {
+				$domestic_country = 'GR';
+			}
+
+			if ( $store_country === $domestic_country ) {
+				$this->destination_error_logged = false;
+
+				return false;
+			}
 		}
 
 		// Pro may add retained-tax countries, but this hook cannot grant an exemption.
 		$tax_retention_countries = apply_filters( Hooks::FILTER_TAX_RETENTION_COUNTRIES, [] ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- Hook name is a prefixed class constant.
+
+		if ( is_array( $tax_retention_countries ) && $tax_retention_countries !== [] && preg_match( '/\A[A-Z]{2}\z/', $customer_country ) !== 1 ) {
+			$this->log_destination_error();
+
+			return false;
+		}
 
 		if ( is_array( $tax_retention_countries ) ) {
 			foreach ( $tax_retention_countries as $country_code ) {

@@ -143,10 +143,16 @@
 		const extensionData = response && response.extensions ? response.extensions[ integration.namespace ] : null;
 
 		if ( ! extensionData || typeof extensionData !== 'object' ) {
-			return strings.updated;
+			return integration.detailedMessages
+				? strings.updated
+				: strings.updatedConcise;
 		}
 
 		if ( extensionData.status === 'valid' ) {
+			if ( ! integration.detailedMessages ) {
+				return strings.verified;
+			}
+
 			if ( ! extensionData.exemption_eligible ) {
 				return strings.verifiedNotExempt;
 			}
@@ -159,10 +165,16 @@
 		}
 
 		if ( extensionData.status === 'invalid' ) {
-			return strings.invalid;
+			return integration.detailedMessages
+				? strings.invalid
+				: strings.invalidConcise;
 		}
 
 		if ( extensionData.status === 'unverified' ) {
+			if ( ! integration.detailedMessages ) {
+				return strings.unverifiedConcise;
+			}
+
 			if ( ! extensionData.exemption_eligible ) {
 				return strings.unverifiedTaxed;
 			}
@@ -175,10 +187,14 @@
 		}
 
 		if ( extensionData.status === 'invalid_input' ) {
-			return strings.invalidInput;
+			return integration.detailedMessages
+				? strings.invalidInput
+				: strings.invalidInputConcise;
 		}
 
-		return strings.updated;
+		return integration.detailedMessages
+			? strings.updated
+			: strings.updatedConcise;
 	};
 
 	const updateCart = function () {
